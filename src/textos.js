@@ -72,8 +72,7 @@ export const TEXTOS = {
   pas_g_hola: '¡Hola!', // globos: máximo 20 letras
   pas_boleto: 'Te pedí tu boleto, como a todos, y te lo escaneé.',
   pas_g_boleto: '¿Y tu boleto?',
-  pas_nervios:
-    'Yo también estaba nervioso, pero yo tenía el celular para disimular.',
+  pas_nervios: 'Yo también estaba nervioso, pero tuve que disimular.',
   pas_katia:
     'Luego salió Katia a la pasarela, toda de blanco, con un vestido que ' +
     'ella misma hizo.',
