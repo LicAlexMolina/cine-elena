@@ -3,9 +3,25 @@ import { L, O } from '../motor/dibujo.js';
 
 const PELO_K = `<linearGradient id="rubio" gradientUnits="userSpaceOnUse" x1="0" y1="-95" x2="0" y2="250"><stop offset="0" stop-color="#7d5a38"/><stop offset=".3" stop-color="#a67c4d"/><stop offset=".65" stop-color="#c79d66"/><stop offset="1" stop-color="#dcb981"/></linearGradient>`;
 const ATRAS_K = `${PELO_K}<path d="M-46 -50C-74 -8 -64 36 -80 74 -98 104 -80 136 -94 166 -108 194 -92 228 -70 246 -76 228 -66 222 -56 236 -44 256 -22 258 -8 246 10 260 34 258 46 240 58 252 74 248 78 236 100 218 104 192 92 166 80 136 98 104 82 74 64 36 74 -8 46 -50Z" fill="url(#rubio)" stroke="${O}" stroke-width="3.200" stroke-linejoin="round"/>${L('M-60 20C-66 60 -86 84 -78 112 -70 138 -84 160 -84 190M62 20C66 60 86 84 78 112 70 138 84 160 84 188M-58 96C-66 120 -62 146 -68 172M60 96C68 120 62 146 68 172', '#ecd3a0', 3.6)}${L('M-54 40C-58 74 -76 96 -70 124 -64 148 -74 172 -74 204M56 40C58 74 76 96 70 124 64 148 74 172 72 204', '#7d5a38', 2.8)}`;
-// Chongo alto con un broche: va detrás de la cabeza, en lugar del pelo suelto.
-const CHONGO = `${PELO_K}<path d="M-54 20C-66 -40 -44 -92 0 -94 44 -92 66 -40 54 20 46 44 -46 44 -54 20Z" fill="#8f6a42" stroke="${O}" stroke-width="3.200"/><path d="M-40 -98C-50 -128 -28 -152 2 -152 32 -152 50 -128 40 -98 30 -78 -30 -78 -40 -98Z" fill="#b98d58" stroke="${O}" stroke-width="3.200"/>${L('M-34 -106C-28 -136 12 -148 32 -124M-24 -96C-20 -122 10 -132 26 -110M-10 -92C-4 -108 12 -112 20 -98', '#7d5a38', 2.6)}${L('M-30 -118C-20 -140 6 -146 22 -136M-16 -100C-10 -118 6 -122 16 -114', '#ecd3a0', 3.2)}${L('M-26 -92Q0 -80 26 -92', '#f4efe4', 6)}`;
 const FRENTE_K = `<path d="M-34 -80C-26 -104 30 -108 40 -82Z" fill="#8f6a42" stroke="${O}" stroke-width="3"/><path d="M-55 14C-68 -36 -46 -92 4 -94 52 -94 70 -38 56 14L51 4C53 -20 42 -46 15 -57 -14 -53 -44 -36 -50 4Z" fill="url(#rubio)"/>${L('M-55 14C-68 -36 -46 -92 4 -94 52 -94 70 -38 56 14', O, 3.2)}${L('M15 -57C14 -70 11 -82 6 -91', '#e9c79a', 2.2)}${L('M8 -62C-22 -64 -48 -44 -55 -12M4 -74C-26 -76 -50 -54 -58 -22M22 -60C42 -54 54 -34 57 -10', '#5f4228', 2.6)}${L('M6 -68C-24 -70 -48 -50 -56 -18M2 -82C-24 -82 -44 -66 -52 -46M22 -70C42 -64 56 -44 60 -22', '#e6c78e', 3.4)}`;
+// Trenza de corona con perlitas: rodea la cabeza de oreja a oreja y el
+// pelo cae suelto. Solo sale con la ropa que lleve `trenza`.
+const MECHONES_DE_TRENZA = 15;
+const TRENZA_DE_PRINCESA = Array.from(
+  { length: MECHONES_DE_TRENZA },
+  (_, i) => {
+    const angulo = Math.PI * (0.04 + (0.92 * i) / (MECHONES_DE_TRENZA - 1));
+    const x = (2 - Math.cos(angulo) * 58).toFixed(1);
+    const y = (-10 - Math.sin(angulo) * 76).toFixed(1);
+    const giro = (angulo * 180) / Math.PI - 90 + (i % 2 ? 32 : -32);
+    const color = i % 2 ? '#c79d66' : '#b0854f';
+    const perla =
+      i % 2
+        ? `<circle cx="${x}" cy="${y}" r="3.6" fill="#fffaf0" stroke="#b9a37c" stroke-width="1.2"/>`
+        : '';
+    return `<ellipse cx="${x}" cy="${y}" rx="12" ry="7.5" transform="rotate(${giro.toFixed(1)} ${x} ${y})" fill="${color}" stroke="${O}" stroke-width="2.4"/>${perla}`;
+  },
+).join('');
 const ojoKatia = (x, g) => {
   const m = x < 0 ? -1 : 1,
     id = `ok${m > 0 ? 1 : 0}`,
@@ -31,7 +47,7 @@ ${
     ? `<path d="M-15 45C-7 43 -3 43 0 45 3 43 7 43 15 45 9 57 -9 57 -15 45Z" fill="#d9716c"/>${L('M-20 42C-12 49 12 49 20 42', '#8a3a36', 2.4)}`
     : `<path d="M-23 40C-11 42 -5 42 0 44 5 42 11 42 23 40 18 ${57 + g.boca * 5} 8 ${61 + g.boca * 6} 0 ${61 + g.boca * 6} -8 ${61 + g.boca * 6} -18 ${57 + g.boca * 5} -23 40Z" fill="#d9716c"/><path d="M-19 44C-8 47 8 47 19 44 14 ${52 + g.boca * 5} 7 ${55 + g.boca * 6} 0 ${55 + g.boca * 6} -7 ${55 + g.boca * 6} -14 ${52 + g.boca * 5} -19 44Z" fill="#8c2f3a"/><path d="M-19 44C-8 47 8 47 19 44 15 52 7 54.500 0 54.500 -7 54.500 -15 52 -19 44Z" fill="#fff"/>`
 }
-${FRENTE_K}`;
+${FRENTE_K}${g.ropa.trenza ? TRENZA_DE_PRINCESA : ''}`;
 
 export const katia = {
   ropa: {
@@ -76,7 +92,7 @@ export const katia = {
       bajo: 338,
       brillos: ['#c9b88f', '#b4b9c8', '#e0cf9f'],
       pasoCorto: 0.1,
-      peinado: CHONGO,
+      trenza: true,
       piernas: null,
       zapato: '#e4dccb',
     },

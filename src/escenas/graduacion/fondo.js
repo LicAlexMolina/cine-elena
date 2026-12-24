@@ -41,8 +41,8 @@ fill="#fff6d8" style="animation-delay:${-x / 300}s"/>`;
   }
   return `<path d="M1440 -200L1250 ${arriba}H1630Z" fill="#fff6d8"
 opacity=".16" class="reflector"/>
-<text id="letreroGraduacion" x="1180" y="560" text-anchor="middle"
-font-size="80" font-family="Limelight,Georgia,serif" fill="#ffd27a"></text>
+<text id="letreroGraduacion" x="1205" y="560" text-anchor="middle"
+font-size="66" font-family="Limelight,Georgia,serif" fill="#ffd27a"></text>
 <rect x="${izquierda}" y="${arriba}" width="${derecha - izquierda}"
 height="40" fill="#f4f1fa" stroke="${O}" stroke-width="5"/>
 <rect x="${izquierda}" y="${arriba + 40}" width="${derecha - izquierda}"

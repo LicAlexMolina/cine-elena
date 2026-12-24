@@ -55,8 +55,7 @@ export class Marioneta {
       T = k.torso,
       C = k.cadera * 0.52,
       // Con vestido pegado las piernas abren menos y no se salen de la tela.
-      abre = r.pasoCorto || 1,
-      peloDetras = r.peinado || quien.peloDetras;
+      abre = r.pasoCorto || 1;
     const resp = Math.sin(t * 2.2) * 1.6,
       alto = k.pierna[0] + k.pierna[1];
     const suelo = this.piso - (alto + 24 + T) * k.esc * this.z;
@@ -85,7 +84,7 @@ export class Marioneta {
     );
     this.g.innerHTML = `<ellipse cx="0" cy="${T + alto + 22}" rx="${98 + p.y * 0.4}" ry="12" fill="#6b3a20" opacity=".35"/>
 <g transform="translate(0 ${p.y}) rotate(${p.giro} 0 ${T})">
-${peloDetras ? `<g transform="${cab}"><g transform="rotate(${this.pelo * 0.7 + Math.sin(t * 1.7)} 0 -20)">${peloDetras}</g></g>` : ''}<g transform="rotate(${-p.giro} 0 ${T})">${pierna(k, r, [-C, T - 4], p.pi * abre, p.ri * abre, di)}${pierna(k, r, [C, T - 4], p.pd * abre, p.rd * abre, dd)}</g>
+${quien.peloDetras ? `<g transform="${cab}"><g transform="rotate(${this.pelo * 0.7 + Math.sin(t * 1.7)} 0 -20)">${quien.peloDetras}</g></g>` : ''}<g transform="rotate(${-p.giro} 0 ${T})">${pierna(k, r, [-C, T - 4], p.pi * abre, p.ri * abre, di)}${pierna(k, r, [C, T - 4], p.pd * abre, p.rd * abre, dd)}</g>
 ${r.piernas && !r.falda ? forma(`M${-k.cadera} ${T - 14}H${k.cadera}L${k.cadera - 2} ${T + 20}H${-k.cadera + 2}Z`, r.piernas, 0) + L(`M${-k.cadera - 1} ${T}L${-k.cadera + 1} ${T + 20}M${k.cadera + 1} ${T}L${k.cadera - 1} ${T + 20}`, O, 3.5) : ''}
 ${trazo(
   [

@@ -58,7 +58,7 @@ const preparar = (foro) => {
     accion: 'Quietos',
     gesto: VIENDO_EL_ESCENARIO,
   });
-  foro.poner('katia', 1750, PISO_ESCENARIO, {
+  foro.poner('katia', 1530, PISO_ESCENARIO, {
     ropa: 'Vestido de gala',
     z: ESCALA_ESCENARIO,
   });
