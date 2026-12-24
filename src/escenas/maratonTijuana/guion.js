@@ -3,6 +3,7 @@
 import { texto } from '../../textos.js';
 import { corazones } from '../comun/efectos.js';
 import { escribir } from '../comun/escenografia.js';
+import { colocarEnLaMano } from '../comun/enLaMano.js';
 import { escribirChat } from '../comun/mensajes.js';
 import { FONDO_AEROPUERTO } from './fondoAeropuerto.js';
 import { FONDO_AZOTEA } from './fondoAzotea.js';
@@ -17,6 +18,9 @@ const X_ALEX_MESA = 360;
 const X_ELENA_MESA = 580;
 
 export const ROPA_TIJUANA = { alex: 'Casual', elena: 'Suéter azul' };
+
+// Elena le habla por teléfono: el globo señala fuera de la toma.
+const VOZ_EN_EL_TELEFONO = { x: 850, arriba: 960 };
 
 const CHAT = [
   ['alex', 'mar_m1'],
@@ -54,17 +58,24 @@ const prepararInvitacion = (foro) => {
 };
 
 const meMarcas = (foro) => {
-  foro.personajes.alex.gesto = { mira: 0.8, boca: 0.2, ceja: 1 };
-  foro.globos([560, 760, 'mar_g_voy']);
+  const { alex } = foro.personajes;
+  Object.assign(alex, {
+    accion: 'Al teléfono',
+    lado: 1,
+    gesto: { mira: 0.8, boca: 0.2, ceja: 1 },
+  });
+  colocarEnLaMano(foro, alex, '#celularAlex', 'Al teléfono');
+  foro.globos([VOZ_EN_EL_TELEFONO, 'mar_g_voy']);
   foro.camara(500, 1450, 1150);
 };
 
 const claroQueSi = (foro) => {
+  foro.svg.querySelector('#celularAlex').style.display = 'none';
   Object.assign(foro.personajes.alex, {
     accion: 'Brincar',
     gesto: { boca: 1, ceja: 0.8 },
   });
-  foro.globos([450, 720, 'mar_g_claro']);
+  foro.globos(['alex', 'mar_g_claro']);
   corazones(foro, [450, 620]);
 };
 
@@ -79,7 +90,7 @@ const prepararAeropuerto = (foro) => {
   foro.caminar(foro.personajes.elena, 760, PISO, {
     velocidad: 200,
     luego: 'Saludar',
-    alLlegar: () => foro.globos([760, 780, 'mar_g_hola']),
+    alLlegar: () => foro.globos(['elena', 'mar_g_hola']),
   });
   foro.camara(700, 1600, 1500, true);
   foro.ordenar();
@@ -112,15 +123,17 @@ const conTenedor = (foro) => {
   const { alex, elena } = foro.personajes;
   elena.gesto = { mira: 0, boca: 0.2, ceja: 0.8 };
   alex.gesto = { mira: 0.8, boca: 0.8, ceja: 1 };
-  foro.globos([360, 780, 'mar_g_tenedor']);
+  foro.globos(['alex', 'mar_g_tenedor']);
   foro.camara(470, 1450, 1050);
 };
 
 const teVasAlBano = (foro) => {
   const { elena } = foro.personajes;
-  foro.globos([600, 780, 'mar_g_dientes', 'piensa']);
-  foro.caminar(elena, 1300, PISO_MESA, { velocidad: 160 });
-  foro.camara(520, 1560, 1250);
+  // Se detiene ya fuera de la mesa, todavía a la vista, para que se
+  // entienda que ella es quien lo piensa.
+  foro.caminar(elena, 860, PISO_MESA, { velocidad: 160 });
+  foro.globos(['elena', 'mar_g_dientes', 'piensa']);
+  foro.camara(620, 1600, 1400);
 };
 
 const prepararPelicula = (foro) => {
@@ -161,7 +174,7 @@ const pruebasLaCerveza = (foro) => {
   const { alex, elena } = foro.personajes;
   alex.gesto = { mira: 0.8, boca: 0.7, ceja: 0.7 };
   Object.assign(elena, { accion: 'Brindar', gesto: { boca: 1 } });
-  foro.globos([340, 780, 'mar_g_cerveza'], [600, 860, 'mar_g_rica']);
+  foro.globos(['alex', 'mar_g_cerveza'], ['elena', 'mar_g_rica']);
   foro.camara(470, 1450, 1100);
 };
 

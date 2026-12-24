@@ -1,9 +1,14 @@
 // El cuarto de Alex en Tijuana: cama, tele y ventana, de noche o de día. Lo
-// usan
-// la película 3 (la invitación y la película) y la 5 (el videojuego).
+// usan la película 3 (la invitación y la película) y la 5 (el videojuego).
 // La cama va encima de quien esté en ella: pisan en y = 1640.
 import { O } from '../../motor/dibujo.js';
-import { luna, piso, sol, ventana } from '../comun/escenografia.js';
+import {
+  celularDeMano,
+  luna,
+  piso,
+  sol,
+  ventana,
+} from '../comun/escenografia.js';
 import { celular } from '../comun/mensajes.js';
 
 const NOCHE = `<rect x="560" y="420" width="480" height="380"
@@ -35,7 +40,7 @@ height="2600" fill="#efe4d6"/>${vista}${ventana(
   380,
   'none',
 )}${piso(1500, '#9a7b5f')}${TELE}${CABECERA}<g id="gente"></g>
-${COBIJA}${celular(1250, 380)}`;
+${COBIJA}${celularDeMano('celularAlex')}${celular(1250, 380)}`;
 
 export const FONDO_CUARTO = armarCuarto(NOCHE);
 export const FONDO_CUARTO_DIA = armarCuarto(DIA);

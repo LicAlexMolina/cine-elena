@@ -60,7 +60,7 @@ const meRecibes = (foro) => {
     accion: 'Saludar',
     gesto: { mira: -0.8, boca: 0.6, ceja: 0.7 },
   });
-  foro.globos([750, 790, 'boda_g_hola']);
+  foro.globos(['elena', 'boda_g_hola']);
   foro.ordenar();
   foro.camara(600, 1560, 1150);
 };
@@ -75,7 +75,7 @@ const prepararCarpa = (foro) => {
   }
   foro.poner('emiliano', X_EMILIANO, PISO, { oculto: true, lado: -1 });
   foro.personajes.elena.accion = 'Señalar';
-  foro.globos([370, 780, 'boda_g_cuba']);
+  foro.globos(['elena', 'boda_g_cuba']);
   foro.camara(520, 1560, 1700, true);
   foro.ordenar();
 };
@@ -128,7 +128,7 @@ const llegaEmiliano = (foro, globos) => {
 
 const nosDaShots = (foro) => {
   const { alex, emiliano } = foro.personajes;
-  llegaEmiliano(foro, [[560, 760, 'boda_g_shots']]);
+  llegaEmiliano(foro, [['emiliano', 'boda_g_shots']]);
   // Emiliano brinda con el brazo de afuera, para no taparle la cara a Alex.
   Object.assign(emiliano, { accion: 'Brindar', lado: 1 });
   alex.accion = 'Brindar';
@@ -152,7 +152,7 @@ const vamosAPlaticar = (foro) => {
     gesto: { mira: -0.8, boca: 0.7, ceja: 0.6 },
   });
   Object.assign(elena, { accion: 'De la mano', gesto: { mira: 0.8 } });
-  foro.globos([680, 760, 'boda_g_platicar']);
+  foro.globos(['alex', 'boda_g_platicar']);
   foro.camara(580, 1560, 1150);
 };
 
@@ -167,8 +167,8 @@ export const bodaFiesta = {
       texto: 'boda_emiliano',
       hacer: (foro) =>
         llegaEmiliano(foro, [
-          [560, 760, 'boda_g_emiliano'],
-          [380, 900, 'boda_g_llegando'],
+          ['emiliano', 'boda_g_emiliano'],
+          ['alex', 'boda_g_llegando'],
         ]),
     },
     { texto: 'boda_shots', hacer: nosDaShots },

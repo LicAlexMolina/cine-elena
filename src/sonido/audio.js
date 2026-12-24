@@ -21,6 +21,8 @@ const crearContexto = () => {
  * navegadores. */
 const activar = () => {
   if (!window.AudioContext) return;
+  // Sin esto, un iPhone en modo silencio no toca nada.
+  if (navigator.audioSession) navigator.audioSession.type = 'playback';
   if (!contexto) crearContexto();
   if (contexto.state !== 'running') contexto.resume();
 };

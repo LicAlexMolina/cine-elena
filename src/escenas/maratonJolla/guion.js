@@ -66,7 +66,7 @@ const lasFocas = (foro) => {
     gesto: { mira: 0.8, ceja: 0.9 },
   });
   ponerMedalla(foro);
-  foro.globos([620, 760, 'mar_g_focas']);
+  foro.globos(['elena', 'mar_g_focas']);
   foro.camara(620, 1600, 1500);
 };
 
@@ -138,7 +138,7 @@ const prepararRestaurante = (foro) => {
   });
   foro.svg.querySelector('#pastel').style.display = 'none';
   foro.personajes.elena.gesto = { mira: 0.8, boca: 1 };
-  foro.globos([740, 780, 'mar_g_mesera']);
+  foro.globos(['mesera', 'mar_g_mesera']);
   ponerMedalla(foro);
   foro.camara(560, 1600, 1400, true);
   foro.ordenar();
@@ -147,7 +147,7 @@ const prepararRestaurante = (foro) => {
 
 const buenBigote = (foro) => {
   foro.personajes.alex.gesto = { mira: 0.8, boca: 0.8, ceja: 1 };
-  foro.globos([700, 780, 'mar_g_bigote']);
+  foro.globos(['mesera', 'mar_g_bigote']);
   foro.camara(560, 1600, 1400);
   ponerMarcador(foro, FELICITACIONES.bigote);
 };
@@ -210,8 +210,8 @@ export const maratonJolla = {
           foro,
           'senora',
           [
-            [820, 780, 'mar_g_senora'],
-            [600, 900, 'mar_g_cansado'],
+            ['senora', 'mar_g_senora'],
+            ['elena', 'mar_g_cansado'],
           ],
           FELICITACIONES.senora,
         ),
@@ -222,7 +222,7 @@ export const maratonJolla = {
         laSenora(
           foro,
           'senora2',
-          [[780, 780, 'mar_g_falda']],
+          [['senora2', 'mar_g_falda']],
           FELICITACIONES.falda,
         ),
     },

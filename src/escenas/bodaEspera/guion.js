@@ -18,7 +18,7 @@ const preparar = (foro) => {
 
 const ponesTuCancion = (foro) => {
   foro.personajes.elena.gesto = { mira: 0, ojo: 0.4, boca: 0.6, ceja: 0.5 };
-  foro.globos([640, 720, 'boda_g_cancion']);
+  foro.globos(['elena', 'boda_g_cancion']);
   foro.camara(600, 1300, 1100);
 };
 

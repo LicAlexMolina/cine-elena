@@ -86,7 +86,7 @@ const salgoEnLaPantalla = (foro) => {
 const meVesEnLaPantalla = (foro) => {
   ponerEnPantalla(foro, 'alex', ROPA_ALEX);
   foro.personajes.elena.gesto = { mira: 0.9, boca: 1, ceja: 0.9 };
-  foro.globos([-360, 760, 'grad_g_guapo']);
+  foro.globos(['elena', 'grad_g_guapo']);
   corazones(foro, [-300, 700]);
   foro.camara(-330, 1450, 900);
 };
@@ -134,7 +134,7 @@ const vienesRapidoConmigo = (foro) => {
     gesto: { mira: -0.8, boca: 0.4, ceja: 0.9 },
   });
   alex.gesto = { mira: 0.8, boca: 0.6 };
-  foro.globos([X_ELENA_SALUDANDO, 790, 'grad_g_hola']);
+  foro.globos(['elena', 'grad_g_hola']);
   foro.camara(700, 1500, 1050);
 };
 
@@ -165,15 +165,15 @@ export const graduacion = {
     { texto: 'grad_saludo', hacer: vienesRapidoConmigo },
     {
       texto: 'grad_carrilla',
-      hacer: (foro) => elTioEchaCarrilla(foro, [520, 880, 'grad_g_quien']),
+      hacer: (foro) => elTioEchaCarrilla(foro, ['tio', 'grad_g_quien']),
     },
     {
       texto: 'grad_amiga',
-      hacer: (foro) => elTioEchaCarrilla(foro, [650, 880, 'grad_g_amiga']),
+      hacer: (foro) => elTioEchaCarrilla(foro, ['alex', 'grad_g_amiga']),
     },
     {
       texto: 'grad_mirate',
-      hacer: (foro) => elTioEchaCarrilla(foro, [520, 880, 'grad_g_mirate']),
+      hacer: (foro) => elTioEchaCarrilla(foro, ['tio', 'grad_g_mirate']),
     },
     { texto: 'grad_instagram', hacer: verElChat },
     { carta: ['grad_c2t', 'grad_c2s'] },

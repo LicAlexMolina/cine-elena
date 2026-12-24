@@ -74,7 +74,7 @@ const preparar = (foro) => {
 const todosConLaMano = (foro) => {
   foro.camara(590, 1570, 1230);
   // Uno arriba del otro: en el celular no caben lado a lado.
-  foro.globos([600, 740, 'p1_g1'], [280, 640, 'p1_g2'], [430, 530, 'p1_g3']);
+  foro.globos(['alex', 'p1_g1'], ['diablo', 'p1_g2'], ['gato', 'p1_g3']);
 };
 
 const guardiasDicenNo = (foro) => {
@@ -85,14 +85,14 @@ const guardiasDicenNo = (foro) => {
 
 const katiaAvisa = (foro) => {
   const { alex, katia } = foro.personajes;
-  foro.globos([560, 720, 'p1_g_katia']);
+  foro.globos(['katia', 'p1_g_katia']);
   Object.assign(katia, {
     accion: 'Señalar',
     lado: 1,
     gesto: { mira: 0.8, boca: 0.7 },
   });
   alex.gesto = { mira: -0.8, ceja: 0.6, boca: 0.3 };
-  foro.camara(590, 1560, 1000);
+  foro.camara(590, 1560, 1100);
 };
 
 const saleElena = (foro) => {
@@ -123,7 +123,7 @@ const hablaConElGuardia = (foro) => {
       gesto: { mira: -0.8, boca: 0.7, ceja: 0.4 },
     });
     Object.assign(cadenero, { gesto: { ceja: 0.8 }, accion: 'Quietos' });
-    foro.globos([1090, 745, 'p1_g4']);
+    foro.globos(['elena', 'p1_g4']);
   };
   foro.caminar(elena, 1105, 1506, {
     velocidad: 210,
@@ -157,7 +157,7 @@ const seConocen = (foro) => {
     personaje.oculto = personaje !== alex && personaje !== elena;
   }
   foro.ordenar();
-  foro.globos([800, 700, 'p1_g_guapa', 'piensa']);
+  foro.globos(['alex', 'p1_g_guapa', 'piensa']);
   foro.camara(890, 1540, 1080);
 };
 
@@ -221,7 +221,7 @@ const meOfrecesTuCuba = (foro) => {
     gesto: { mira: 0.8, boca: 0.7 },
   });
   alex.gesto = { mira: -0.8, ceja: 0.7, boca: 0.4 };
-  foro.globos([560, 760, 'p1_g_cuba']);
+  foro.globos(['elena', 'p1_g_cuba']);
   foro.camara(670, 1450, 1050);
 };
 
@@ -230,7 +230,7 @@ const meTomoTuCuba = (foro) => {
   pasarLaCuba(foro, DE_ELENA_A_ALEX);
   Object.assign(elena, { accion: 'Quietos', gesto: { mira: 0.8, boca: 0.6 } });
   Object.assign(alex, { accion: 'Saludar', gesto: { mira: -0.8, boca: 0.8 } });
-  foro.globos([800, 760, 'p1_g_gracias']);
+  foro.globos(['alex', 'p1_g_gracias']);
   foro.camara(670, 1450, 1050);
 };
 

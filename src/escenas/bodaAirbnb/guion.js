@@ -110,7 +110,7 @@ const meTengoQueIr = (foro) => {
     accion: 'Quietos',
     gesto: { mira: 0.8, boca: 0.3, ceja: 0.8 },
   });
-  foro.globos([X_ALEX_PUERTA, 790, 'boda_g_meVoy']);
+  foro.globos(['alex', 'boda_g_meVoy']);
   foro.ordenar();
   foro.camara(1080, 1600, 1250);
 };

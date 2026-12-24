@@ -116,7 +116,7 @@ const verLaMesa = (foro) => {
 
 const verALaCantante = (foro) => {
   sentarEnLaMesa(foro);
-  foro.globos([1240, 690, 'fiesta_g_cantante']);
+  foro.globos(['cantante', 'fiesta_g_cantante']);
   foro.camara(1200, 1450, 1150);
 };
 
@@ -131,7 +131,7 @@ const brindan = (foro) => {
     lado: -1,
     gesto: { mira: -0.6, boca: 0.8 },
   });
-  foro.globos([440, 870, 'fiesta_g_salud']);
+  foro.globos(['sebas', 'fiesta_g_salud']);
   foro.camara(635, 1420, 1350);
 };
 

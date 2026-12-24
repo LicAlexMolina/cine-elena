@@ -70,7 +70,7 @@ const probarLosVasitos = (foro) => {
   });
   colocarEnLaMano(foro, elena, '#vasitoElena');
   alex.gesto = { mira: 0.8, boca: 0.8 };
-  foro.globos([600, 800, 'pue_g_vasitos']);
+  foro.globos(['elena', 'pue_g_vasitos']);
   foro.camara(470, 1560, 1250);
 };
 

@@ -1,7 +1,8 @@
 // El foro: acomoda personajes, los mueve y controla la cámara.
 // Cada escena recibe un foro y le da instrucciones.
 import { PERSONAJES } from '../personajes/registro.js';
-import { dibujarGlobo } from './globos.js';
+import { acomodarGlobos, ubicarCabeza } from './acomodo.js';
+import { dibujarGlobo, medirGlobo } from './globos.js';
 import { Marioneta } from './marioneta.js';
 
 const ESCALA = 0.8;
@@ -67,7 +68,11 @@ export class Foro {
     personaje.accion = 'Caminar';
   }
 
-  /** Cada globo es [x, y, clave del texto]. Sin argumentos los quita. */
+  /**
+   * Cada globo es [quién habla, clave del texto]; con 'piensa' al final es
+   * una nube. Si habla alguien que no se ve, en lugar de su nombre va el
+   * punto { x, arriba } hacia donde señala. Sin argumentos los quita.
+   */
   globos(...lista) {
     this.listaDeGlobos = lista;
     this.dibujarGlobos();
@@ -75,10 +80,27 @@ export class Foro {
 
   /** Acomoda los globos dentro de la toma: por eso cambian con ella. */
   dibujarGlobos() {
-    const limites = this.orillasDeLaToma();
-    this.svg.querySelector('#globos').innerHTML = this.listaDeGlobos
-      .map((globo) => dibujarGlobo(globo, limites))
+    const globos = this.listaDeGlobos.map(([quien, clave, forma]) => ({
+      ...this.ubicarVoz(quien),
+      ...medirGlobo(clave, forma),
+    }));
+    const visibles = this.todos.filter((personaje) => !personaje.oculto);
+    const acomodados = acomodarGlobos(
+      globos,
+      visibles.map(ubicarCabeza),
+      this.orillasDeLaToma(),
+    );
+    this.svg.querySelector('#globos').innerHTML = acomodados
+      .map(dibujarGlobo)
       .join('');
+  }
+
+  /** De dónde sale una voz: una cabeza, o un punto fuera de la toma. */
+  ubicarVoz(quien) {
+    if (typeof quien !== 'string') return quien;
+    const personaje = this.personajes[quien];
+    if (!personaje) throw new Error(`"${quien}" habla y no está en escena`);
+    return ubicarCabeza(personaje);
   }
 
   /** Vuelve a acomodar los globos cuando cambia la toma o la pantalla. */

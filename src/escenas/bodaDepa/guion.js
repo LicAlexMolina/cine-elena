@@ -50,7 +50,7 @@ const katiaNoQuiere = (foro) => {
     lado: 1,
     gesto: { mira: 0.8, boca: 0.3 },
   });
-  foro.globos([340, 830, 'boda_g_katia']);
+  foro.globos(['katia', 'boda_g_katia']);
   foro.camara(470, 1520, 1150);
 };
 
@@ -62,7 +62,7 @@ const mePrestaElCarro = (foro) => {
     lado: 1,
     gesto: { mira: 0.8, boca: 0.7 },
   });
-  foro.globos([640, 760, 'boda_g_carro'], [300, 860, 'boda_g_katia2']);
+  foro.globos(['alex', 'boda_g_carro'], ['katia', 'boda_g_katia2']);
   foro.camara(470, 1520, 1150);
 };
 

@@ -20,7 +20,7 @@ const preparar = (foro) => {
 
 const conMiMusica = (foro) => {
   foro.personajes.alex.gesto = { mira: 0, boca: 1, ceja: 0.6 };
-  foro.globos([640, 700, 'boda_g_musica']);
+  foro.globos(['alex', 'boda_g_musica']);
   foro.camara(450, 1600, 1800);
 };
 
@@ -37,7 +37,7 @@ const meMuerDeRisa = (foro) => {
     accion: 'Brincar',
     gesto: { ojo: 0, boca: 1, ceja: 0.9 },
   });
-  foro.globos([640, 700, 'boda_g_baches']);
+  foro.globos(['alex', 'boda_g_baches']);
   foro.camara(450, 1600, 1800);
 };
 

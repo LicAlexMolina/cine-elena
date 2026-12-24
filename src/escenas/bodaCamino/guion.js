@@ -53,7 +53,7 @@ const laCasetaEquivocada = (foro) => {
   foro.ambiente('caseta');
   guardiaCaseta.oculto = false;
   alex.gesto = { mira: 0.8, boca: 0.6, ceja: 1 };
-  foro.globos([900, 780, 'boda_g_guardia']);
+  foro.globos(['guardiaCaseta', 'boda_g_guardia']);
   foro.ordenar();
   foro.camara(700, 1550, 1350);
 };
@@ -68,7 +68,7 @@ const teMarco = (foro) => {
     gesto: { mira: -0.5, boca: 0.7, ceja: 0.6 },
   });
   colocarEnLaMano(foro, alex, '#celularAlex', 'Al teléfono');
-  foro.globos([600, 760, 'boda_g_marco']);
+  foro.globos(['alex', 'boda_g_marco']);
   foro.ordenar();
   foro.camara(500, 1450, 1300);
 };

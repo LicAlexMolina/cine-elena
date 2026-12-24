@@ -63,7 +63,7 @@ const verValquirico = (foro) => {
   });
   colocarEnLaMano(foro, alex, '#celularAlex');
   mama.gesto = { mira: 0.8, boca: 0.6, ceja: 0.5 };
-  foro.globos([470, 740, 'boda_g_mama']);
+  foro.globos(['mama', 'boda_g_mama']);
   foro.camara(570, 1500, 1480);
 };
 

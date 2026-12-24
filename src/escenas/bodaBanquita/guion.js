@@ -47,7 +47,7 @@ const editsDelPapa = (foro) => {
   });
   // Se ríe sin abrir los brazos: brincando, le tapaba el pecho a Elena.
   Object.assign(alex, { accion: 'Sentado', gesto: { boca: 1, ojo: 0 } });
-  foro.globos([590, 760, 'boda_g_papa'], [370, 900, 'boda_g_risa']);
+  foro.globos(['elena', 'boda_g_papa'], ['alex', 'boda_g_risa']);
   foro.camara(480, 1690, 1300);
 };
 
@@ -125,7 +125,7 @@ const nosSigues = (foro) => {
     gesto: { mira: -0.8, boca: 0.7 },
   });
   Object.assign(alex, { accion: 'Quietos', gesto: { mira: 0.8, boca: 1 } });
-  foro.globos([X_PIQUITO_ELENA + 80, 790, 'boda_g_sigues']);
+  foro.globos(['elena', 'boda_g_sigues']);
   foro.camara(470, 1560, 1150);
 };
 

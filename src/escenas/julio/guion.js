@@ -76,7 +76,7 @@ const prepararCuarto = (foro) => {
 const loPruebas = (foro) => {
   foro.ambiente('');
   foro.personajes.alex.gesto = { mira: 0.8, boca: 0.8, ceja: 0.7 };
-  foro.globos([360, 860, 'jul_g_probar']);
+  foro.globos(['alex', 'jul_g_probar']);
   foro.camara(450, 1500, 1200);
 };
 
@@ -105,7 +105,7 @@ const teRespondo = (foro) => {
     accion: 'Abrazar',
     gesto: { mira: 0.8, ojo: 0, boca: 0.9 },
   });
-  foro.globos([520, 820, 'jul_g_si']);
+  foro.globos(['elena', 'jul_g_si']);
   corazones(foro, [450, 800], [300, 950], [600, 950]);
   foro.camara(450, 1500, 1150);
 };
@@ -134,7 +134,7 @@ const brindamos = (foro) => {
   }
   Object.assign(alex, { accion: 'Quietos', gesto: { mira: 0.8, boca: 1 } });
   Object.assign(elena, { accion: 'Quietos', gesto: { mira: -0.8, boca: 1 } });
-  foro.globos([665, 780, 'jul_g_salud']);
+  foro.globos(['alex', 'jul_g_salud']);
   corazones(foro, [665, 680]);
   foro.camara(590, 1560, 1700);
 };

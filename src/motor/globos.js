@@ -1,66 +1,66 @@
-// Globos de diálogo.
+// Dibuja los globos de diálogo. Dónde van lo decide acomodo.js.
 import { texto } from '../textos.js';
 import { O } from './dibujo.js';
 
 const ANCHO_LETRA = 25;
 const MARGEN = 56;
-const AIRE_EN_LA_ORILLA = 24;
+const MARGEN_NUBE = 86;
+const ALTO_GLOBO = 80;
+const ALTO_NUBE = 104;
 const BASE_DE_LA_PUNTA = 44; // de la orilla del globo a la punta
-const SIN_LIMITES = [-Infinity, Infinity];
-
-/**
- * Devuelve el centro del globo, recorrido lo necesario para que quepa
- * entre las orillas `limites` de la toma. La punta no se mueve.
- */
-const centrarEnLaToma = (x, ancho, [izquierda, derecha]) => {
-  const minimo = izquierda + AIRE_EN_LA_ORILLA + ancho / 2;
-  const maximo = derecha - AIRE_EN_LA_ORILLA - ancho / 2;
-  if (minimo > maximo) return (izquierda + derecha) / 2;
-  return Math.min(maximo, Math.max(minimo, x));
-};
+const AIRE_DE_LA_PUNTA = 10; // entre la punta y la cabeza
 
 const escapar = (cadena) =>
   cadena.replace(/[&<>"']/g, (letra) => `&#${letra.charCodeAt(0)};`);
 
-const LETRA_GLOBO = `<text text-anchor="middle" font-size="42"
-  font-weight="800" font-family="Nunito,system-ui,sans-serif" fill="${O}"`;
+const escribir = (dialogo, centro, y) => `<text x="${centro}" y="${y}"
+text-anchor="middle" font-size="42" font-weight="800"
+font-family="Nunito,system-ui,sans-serif" fill="${O}">${escapar(
+  dialogo,
+)}</text>`;
 
-/** Globo de pensamiento: una nube con bolitas que bajan hacia (x, y). */
-const dibujarNube = (x, y, dialogo, limites) => {
-  const ancho = dialogo.length * ANCHO_LETRA + MARGEN + 30;
-  const centro = centrarEnLaToma(x + 20, ancho, limites);
-  return `<g class="globo">
-<circle cx="${x}" cy="${y + 20}" r="9" fill="#fff" stroke="${O}"
-  stroke-width="4"/>
-<circle cx="${x + 10}" cy="${y - 10}" r="15" fill="#fff" stroke="${O}"
-  stroke-width="4"/>
-<ellipse cx="${centro}" cy="${y - 80}" rx="${ancho / 2}" ry="52" fill="#fff"
-  stroke="${O}" stroke-width="5" stroke-dasharray="26 7"/>
-${LETRA_GLOBO} x="${centro}" y="${y - 66}">${escapar(dialogo)}</text></g>`;
+/** Lo que mide un globo según su texto. */
+export const medirGlobo = (clave, forma) => {
+  const dialogo = texto(clave).trim();
+  const piensa = forma === 'piensa';
+  const margen = piensa ? MARGEN_NUBE : MARGEN;
+  return {
+    dialogo,
+    piensa,
+    ancho: dialogo.length * ANCHO_LETRA + margen,
+    alto: piensa ? ALTO_NUBE : ALTO_GLOBO,
+  };
 };
 
-/**
- * Dibuja un globo cuya punta señala hacia (x, y). Con `forma` igual a
- * 'piensa' dibuja una nube de pensamiento.
- */
-export const dibujarGlobo = ([x, y, clave, forma], limites = SIN_LIMITES) => {
-  const dialogo = texto(clave).trim();
-  if (!dialogo) return '';
-  if (forma === 'piensa') return dibujarNube(x, y, dialogo, limites);
-  const ancho = dialogo.length * ANCHO_LETRA + MARGEN;
-  const centro = centrarEnLaToma(x, ancho, limites);
+/** Globo de pensamiento: una nube con bolitas que bajan a la cabeza. */
+const dibujarNube = ({ x, arriba, centro, abajo, ancho, dialogo }) => {
+  const punta = arriba - AIRE_DE_LA_PUNTA;
+  const medio = centro - ancho / 2 + BASE_DE_LA_PUNTA;
+  const inicio = Math.min(centro + ancho / 2 - BASE_DE_LA_PUNTA, x);
+  const nubeX = Math.max(medio, inicio);
+  return `<g class="globo"><circle cx="${x}" cy="${punta - 6}" r="8"
+fill="#fff" stroke="${O}" stroke-width="4"/><circle
+cx="${(x + nubeX) / 2 + 5}" cy="${(punta + abajo) / 2 - 4}" r="13" fill="#fff"
+stroke="${O}" stroke-width="4"/><ellipse cx="${centro}"
+cy="${abajo - ALTO_NUBE / 2}" rx="${ancho / 2}" ry="${ALTO_NUBE / 2}"
+fill="#fff" stroke="${O}" stroke-width="5" stroke-dasharray="26 7"/>
+${escribir(dialogo, centro, abajo - ALTO_NUBE / 2 + 14)}</g>`;
+};
+
+const dibujarHablado = ({ x, arriba, centro, abajo, ancho, dialogo }) => {
   // Si el globo se recorrió, la punta sale de su orilla y se inclina hacia
   // quien habla.
   const orilla = ancho / 2 - BASE_DE_LA_PUNTA;
   const base = Math.min(centro + orilla, Math.max(centro - orilla, x));
-  return `<g class="globo">
-<path d="M${base - 16} ${y - 6}L${x} ${y + 40}L${base + 18} ${y - 6}Z"
-  fill="#fff" stroke="${O}" stroke-width="5"/>
-<rect x="${centro - ancho / 2}" y="${y - 82}" width="${ancho}" height="80"
-  rx="38" fill="#fff" stroke="${O}" stroke-width="5"/>
-<path d="M${base - 13} ${y - 9}H${base + 15}" stroke="#fff"
-  stroke-width="9"/>
-<text x="${centro}" y="${y - 28}" text-anchor="middle" font-size="42"
-  font-weight="800" font-family="Nunito,system-ui,sans-serif"
-  fill="${O}">${escapar(dialogo)}</text></g>`;
+  return `<g class="globo"><path d="M${base - 16} ${abajo - 4}L${x} ${
+    arriba - AIRE_DE_LA_PUNTA
+  }L${base + 18} ${abajo - 4}Z" fill="#fff" stroke="${O}" stroke-width="5"/>
+<rect x="${centro - ancho / 2}" y="${abajo - ALTO_GLOBO}" width="${ancho}"
+height="${ALTO_GLOBO}" rx="38" fill="#fff" stroke="${O}" stroke-width="5"/>
+<path d="M${base - 13} ${abajo - 7}H${base + 15}" stroke="#fff"
+stroke-width="9"/>${escribir(dialogo, centro, abajo - 26)}</g>`;
 };
+
+/** Dibuja un globo ya acomodado; con `piensa`, una nube. */
+export const dibujarGlobo = (globo) =>
+  globo.piensa ? dibujarNube(globo) : dibujarHablado(globo);

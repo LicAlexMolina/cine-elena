@@ -115,7 +115,7 @@ const plantarElena = (foro, accion, gesto) => {
 const seSaludan = (foro) => {
   plantarElena(foro, 'Saludar', { mira: 0.8, boca: 0.6 });
   foro.personajes.alex.gesto = { mira: -0.8, boca: 0.6, ceja: 0.5 };
-  foro.globos([-405, 815, 'pas_g_hola'], [-100, 790, 'pas_g_hola']);
+  foro.globos(['elena', 'pas_g_hola'], ['alex', 'pas_g_hola']);
   // Más abierta que las demás: Elena saluda con el brazo de la orilla.
   foro.camara(-260, 1570, 1100);
 };
@@ -124,7 +124,7 @@ const escaneaSuBoleto = (foro) => {
   plantarElena(foro, 'Quietos', { mira: 0.8, boca: 0.3 });
   foro.personajes.alex.gesto = { mira: -0.8, boca: 0.5, ceja: 0.4 };
   foro.ambiente('escaneando escaneado');
-  foro.globos([-170, 790, 'pas_g_boleto']);
+  foro.globos(['alex', 'pas_g_boleto']);
   foro.camara(-250, 1570, 1000);
 };
 
@@ -164,7 +164,7 @@ const saleKatia = (foro) => {
 const fotosConTodos = (foro) => {
   const { alex, elena, katia } = foro.personajes;
   foro.ambiente('');
-  foro.globos([715, 700, 'pas_g_fotos']);
+  foro.globos(['mama', 'pas_g_fotos']);
   Object.assign(katia, { destino: null, piso: PISO_PUBLICO, z: 0.8 });
   for (const [clave, x, lado] of FOTOS) {
     Object.assign(foro.personajes[clave], {
@@ -216,7 +216,7 @@ const deAquiADonde = (foro) => {
     lado: 1,
     gesto: { mira: 0.5, boca: 0.8, ceja: 0.7 },
   });
-  foro.globos([610, 760, 'pas_g_alex']);
+  foro.globos(['alex', 'pas_g_alex']);
 };
 
 const nadieDiceNada = (foro) => {
@@ -224,7 +224,7 @@ const nadieDiceNada = (foro) => {
   for (const [clave] of PLATICA) {
     foro.personajes[clave].gesto = { boca: 0, ceja: 0.9 };
   }
-  foro.globos([760, 780, 'pas_g_silencio'], [910, 780, 'pas_g_silencio']);
+  foro.globos(['sebas', 'pas_g_silencio'], ['hector', 'pas_g_silencio']);
 };
 
 const quedanParaOtroDia = (foro) => {
@@ -232,7 +232,7 @@ const quedanParaOtroDia = (foro) => {
   acomodarPlatica(foro);
   elena.gesto = { mira: 0.8, boca: 0.5 };
   Object.assign(alex, { lado: -1, gesto: { mira: -0.8, boca: 0.4 } });
-  foro.globos([460, 840, 'pas_g_elena'], [610, 690, 'pas_g_otro_dia']);
+  foro.globos(['elena', 'pas_g_elena'], ['alex', 'pas_g_otro_dia']);
   foro.camara(685, 1590, 1420);
 };
 

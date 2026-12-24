@@ -70,7 +70,7 @@ const nosMolestan = (foro) => {
     lado: -1,
     gesto: { mira: -0.6, boca: 1, ceja: 0.8 },
   });
-  foro.globos([380, 750, 'carro_g_sebas'], [560, 640, 'carro_g_hector']);
+  foro.globos(['sebas', 'carro_g_sebas'], ['hector', 'carro_g_hector']);
   foro.camara(450, 1150, 950);
 };
 
@@ -84,7 +84,7 @@ const otroBache = (foro) => {
     gesto: { mira: 0.8, boca: 0.9, ceja: 0.9 },
   });
   elena.gesto = { mira: -0.6, boca: 0.7, ceja: 0.7 };
-  foro.globos([300, 720, 'carro_g_alex'], [620, 770, 'carro_g_elena']);
+  foro.globos(['alex', 'carro_g_alex'], ['elena', 'carro_g_elena']);
   foro.camara(440, 1200, 1150);
 };
 
@@ -102,8 +102,8 @@ const amoASebastian = (foro) => {
   elena.gesto = { mira: -0.4, boca: 1, ceja: 0.8 };
   alex.gesto = { mira: 0.8, boca: 0, ceja: 1 };
   foro.globos(
-    [520, 760, 'carro_g_sebastian'],
-    [250, 700, 'carro_g_mmm', 'piensa'],
+    ['elena', 'carro_g_sebastian'],
+    ['alex', 'carro_g_mmm', 'piensa'],
   );
   foro.camara(450, 1200, 1150);
 };

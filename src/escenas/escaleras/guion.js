@@ -25,7 +25,7 @@ const preparar = (foro) => {
     lado: -1,
     gesto: { mira: -0.6 },
   });
-  foro.globos([340, 760, 'esc_g_frio']);
+  foro.globos(['elena', 'esc_g_frio']);
   foro.camara(450, 1560, 1250, true);
   foro.ordenar();
 };
@@ -45,7 +45,7 @@ const teFrotoLaEspalda = (foro) => {
 };
 
 const estabaLigando = (foro) => {
-  foro.globos([600, 720, 'esc_g_ligando', 'piensa']);
+  foro.globos(['alex', 'esc_g_ligando', 'piensa']);
   corazones(foro, [620, 600]);
   foro.personajes.alex.gesto = { mira: -0.8, boca: 1, ceja: 0.9 };
   foro.camara(480, 1450, 1150);

@@ -60,7 +60,7 @@ const yoEnElCarro = (foro) => {
     accion: 'Quietos',
     gesto: { mira: 0.8, boca: 0.6 },
   });
-  foro.globos([640, 700, 'mar_g_estres'], [270, 780, 'mar_g_tranquila']);
+  foro.globos(['alex', 'mar_g_estres'], ['elena', 'mar_g_tranquila']);
   foro.camara(450, 1600, 1800, true);
   foro.ordenar();
 };
@@ -136,7 +136,7 @@ const chocamosLaMano = (foro) => {
     gesto: { mira: 0.8, boca: 1 },
   });
   elena.gesto = { mira: -0.8, boca: 1, ceja: 0.8 };
-  foro.globos([400, 820, 'mar_g_vamos']);
+  foro.globos(['alex', 'mar_g_vamos']);
   foro.camara(650, 1640, 1500);
 };
 
