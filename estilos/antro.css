@@ -1,0 +1,77 @@
+.hoja {
+  transition: transform 1s cubic-bezier(0.6, 0, 0.3, 1);
+  transform-box: fill-box;
+}
+#hojaI {
+  transform-origin: 0 50%;
+}
+#hojaD {
+  transform-origin: 100% 50%;
+}
+.abierta .hoja {
+  transform: scaleX(0.1);
+}
+#letrero {
+  animation: ne 5s infinite;
+}
+@keyframes ne {
+  0%,
+  91%,
+  95%,
+  100% {
+    opacity: 1;
+  }
+  93%,
+  97% {
+    opacity: 0.45;
+  }
+}
+.foco {
+  animation: tw 2.4s infinite alternate;
+}
+#fiesta {
+  animation: pa 0.55s infinite alternate;
+}
+@keyframes pa {
+  to {
+    transform: translateY(-24px);
+  }
+}
+#pausa {
+  opacity: 0;
+  transition: opacity 0.6s;
+  pointer-events: none;
+}
+.quieto #pausa {
+  opacity: 1;
+}
+#cordon {
+  transition: opacity 0.5s;
+}
+.quieto #cordon {
+  opacity: 0;
+}
+#cuerda,
+#cuerda2 {
+  transition: opacity 0.5s;
+}
+.pasen #cuerda,
+.pasen #cuerda2 {
+  opacity: 0;
+}
+.amor {
+  animation: he 3s linear infinite;
+}
+@keyframes he {
+  from {
+    transform: translateY(60px);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-260px);
+    opacity: 0;
+  }
+}

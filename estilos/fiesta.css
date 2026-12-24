@@ -1,0 +1,50 @@
+/* Película 1: el antro y el cantabar (escena 4) y el chat de Instagram
+   que cierra la graduación (escena 5). */
+.haces {
+  transform-box: view-box;
+  transform-origin: 800px 240px;
+  animation: girarHaces 7s ease-in-out infinite alternate;
+}
+@keyframes girarHaces {
+  from {
+    transform: rotate(-14deg);
+  }
+  to {
+    transform: rotate(14deg);
+  }
+}
+.loseta {
+  opacity: 0.35;
+  animation: prenderLoseta 1.5s steps(1) infinite;
+}
+@keyframes prenderLoseta {
+  50% {
+    opacity: 0.85;
+  }
+}
+.destello {
+  animation: destellar 1.2s ease-in-out infinite alternate;
+}
+@keyframes destellar {
+  to {
+    opacity: 0.35;
+  }
+}
+.reflector {
+  animation: destellar 3s ease-in-out infinite alternate;
+}
+#chat {
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+.chat #chat {
+  opacity: 1;
+}
+.escribiendo {
+  animation: escribir 0.9s ease-in-out infinite alternate;
+}
+@keyframes escribir {
+  to {
+    transform: translateY(-8px);
+  }
+}

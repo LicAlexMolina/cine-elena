@@ -1,0 +1,35 @@
+/* Película 1, escena 3: el carro por Puebla. */
+/* Todo el cuadro se mece un poquito, como cuando vas en carro. */
+.rodando #set {
+  animation: rodar 0.8s ease-in-out infinite alternate;
+}
+@keyframes rodar {
+  to {
+    transform: translateY(3px);
+  }
+}
+/* Un bache: el cuadro brinca tres veces. */
+.rodando.bache #set {
+  animation: brincarBache 0.45s ease-out 3;
+}
+@keyframes brincarBache {
+  30% {
+    transform: translateY(-22px);
+  }
+  60% {
+    transform: translateY(10px);
+  }
+}
+.papel {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: ondear 1.6s ease-in-out infinite alternate;
+}
+@keyframes ondear {
+  from {
+    transform: rotate(-6deg);
+  }
+  to {
+    transform: rotate(6deg);
+  }
+}

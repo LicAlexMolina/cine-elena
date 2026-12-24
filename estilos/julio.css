@@ -1,0 +1,48 @@
+/* Película 5: el videojuego de los castores. */
+#juego,
+.parteJugando,
+.partePerdiste,
+.parteHistoria {
+  display: none;
+}
+.jugando #juego,
+.perdiste #juego,
+.historia #juego,
+.jugando .parteJugando,
+.perdiste .partePerdiste,
+.historia .parteHistoria {
+  display: inline;
+}
+.tronco {
+  animation: acercarTronco 1.6s linear infinite;
+}
+@keyframes acercarTronco {
+  from {
+    transform: translateX(120px);
+  }
+  to {
+    transform: translateX(-520px);
+  }
+}
+.brinco {
+  animation: brincarCastor 1.6s ease-in-out infinite;
+}
+@keyframes brincarCastor {
+  45% {
+    transform: translateY(0);
+  }
+  60% {
+    transform: translateY(-190px);
+  }
+  75% {
+    transform: translateY(0);
+  }
+}
+.respuesta .parteHistoria rect {
+  animation: latirBoton 0.5s ease-in-out infinite alternate;
+}
+@keyframes latirBoton {
+  to {
+    fill: #e4455c;
+  }
+}

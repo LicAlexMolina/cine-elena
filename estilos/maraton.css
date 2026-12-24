@@ -1,0 +1,20 @@
+/* Película 3: la tele prendida y el mar que se mueve. */
+.tele #pantallaTele {
+  animation: parpadearTele 1.6s steps(2) infinite;
+}
+@keyframes parpadearTele {
+  50% {
+    fill: #7fa6d9;
+  }
+}
+.tele #set {
+  filter: brightness(0.7);
+}
+.olas {
+  animation: moverOlas 3s ease-in-out infinite alternate;
+}
+@keyframes moverOlas {
+  to {
+    transform: translateX(40px);
+  }
+}

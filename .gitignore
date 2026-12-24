@@ -1,0 +1,16 @@
+# Personal: nunca se sube
+fotos/
+docs/
+capturas/
+CLAUDE.md
+.claude/
+*.zip
+*.mp4
+*.mov
+
+# Lo que generan los programas
+__pycache__/
+.env
+.vscode/
+.DS_Store
+Thumbs.db

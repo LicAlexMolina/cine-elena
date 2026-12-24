@@ -1,0 +1,9 @@
+/* Película 1, escena 6: los escalones bajan sin parar. */
+.bajando .escalones {
+  animation: bajarEscalones 1.4s linear infinite;
+}
+@keyframes bajarEscalones {
+  to {
+    transform: translateY(70px);
+  }
+}

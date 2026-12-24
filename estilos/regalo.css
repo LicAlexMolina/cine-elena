@@ -1,0 +1,160 @@
+#xmas,
+#cine {
+  position: fixed;
+  inset: 0;
+}
+#xmas {
+  background: linear-gradient(#131d49, #3a4f96 62%, #8fa3da);
+}
+#hills,
+#snow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#scene {
+  position: absolute;
+  inset: auto 0 64px;
+  width: 100%;
+  height: calc(86% - 64px);
+}
+#top {
+  position: absolute;
+  inset: max(22px, 3.5vh) 16px auto;
+  text-align: center;
+}
+#tap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0 16px 22px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+#hint {
+  background: #131d49;
+  border-radius: 99px;
+  padding: 9px 20px;
+  font-weight: 800;
+}
+#scene g:not([transform]) {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.b {
+  animation: tw 2.4s infinite alternate;
+  transition: opacity 0.2s;
+}
+@keyframes tw {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.35;
+  }
+}
+.b.off {
+  animation: none;
+  opacity: 0.08;
+}
+.shake {
+  animation: sh 0.6s;
+}
+@keyframes sh {
+  20% {
+    transform: rotate(-5deg);
+  }
+  40% {
+    transform: rotate(5deg);
+  }
+  60% {
+    transform: rotate(-4deg);
+  }
+  80% {
+    transform: rotate(3deg);
+  }
+}
+#bow,
+#lid,
+#ray {
+  transition:
+    transform 0.8s cubic-bezier(0.3, 1.3, 0.6, 1),
+    opacity 0.7s;
+}
+#ray {
+  opacity: 0;
+}
+.s2 #bow {
+  transform: translateY(-90px) rotate(50deg) scale(0.6);
+  opacity: 0;
+}
+.s3 #lid {
+  transform: translate(78px, -46px) rotate(38deg);
+}
+.s3 #ray {
+  opacity: 1;
+}
+#ticket {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  width: min(330px, 86vw);
+  height: 158px;
+  margin-left: calc(min(330px, 86vw) / -2);
+  transform: translateY(38vh) scale(0.1);
+  opacity: 0;
+  transition:
+    transform 1.1s cubic-bezier(0.2, 1.2, 0.4, 1),
+    opacity 0.4s;
+  pointer-events: none;
+  display: flex;
+  color: #57300a;
+  text-align: center;
+  filter: none;
+}
+.s4 #ticket {
+  transform: rotate(-4deg);
+  opacity: 1;
+}
+#ticket div {
+  background: linear-gradient(160deg, #ffe6a6, #f3b64c);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition:
+    transform 0.8s,
+    opacity 0.8s;
+}
+#ticket .l {
+  flex: 1;
+  border-radius: 14px 0 0 14px;
+  border-right: 3px dashed #a8660f;
+  padding: 8px;
+}
+#ticket .r {
+  width: 76px;
+  border-radius: 0 14px 14px 0;
+  font:
+    400 30px/1 Limelight,
+    serif;
+}
+#ticket h2 {
+  font-size: 27px;
+}
+#ticket p {
+  margin: 4px 0 0;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.s5 .l {
+  transform: translateX(-60px) rotate(-10deg);
+  opacity: 0;
+}
+.s5 .r {
+  transform: translateX(60px) rotate(16deg);
+  opacity: 0;
+}

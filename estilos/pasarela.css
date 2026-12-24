@@ -1,0 +1,54 @@
+/* Película 1, escena 2: la pasarela "The Light". */
+.rayo {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  opacity: 0.6;
+  transition: opacity 0.8s;
+  animation: barrerLuz 6s ease-in-out infinite alternate;
+}
+@keyframes barrerLuz {
+  from {
+    transform: rotate(-5deg);
+  }
+  to {
+    transform: rotate(5deg);
+  }
+}
+/* Cuando sale Katia, las luces se encienden por completo. */
+.pasarela .rayo {
+  opacity: 1;
+}
+.estrella,
+.foquito {
+  animation: parpadear 1.8s infinite alternate;
+}
+@keyframes parpadear {
+  to {
+    opacity: 0.45;
+  }
+}
+.nube {
+  animation: flotar 9s ease-in-out infinite alternate;
+}
+@keyframes flotar {
+  to {
+    transform: translateX(40px);
+  }
+}
+/* El celular aparece después de que Alex estira el brazo. */
+#celular {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.escaneando #celular {
+  opacity: 1;
+  transition-delay: 0.35s;
+}
+#palomita {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.escaneado #palomita {
+  opacity: 1;
+  transition-delay: 0.6s;
+}

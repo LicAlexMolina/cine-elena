@@ -1,0 +1,21 @@
+/* Película 4: la pelota del partido y el flash de las fotos. */
+.pelota {
+  animation: rodarPelota 2s ease-in-out infinite alternate;
+}
+@keyframes rodarPelota {
+  to {
+    transform: translateX(120px);
+  }
+}
+.flashazo #flash {
+  animation: flash 1.6s ease-out infinite;
+}
+@keyframes flash {
+  0% {
+    opacity: 0.85;
+  }
+  40%,
+  100% {
+    opacity: 0;
+  }
+}
