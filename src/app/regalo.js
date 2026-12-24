@@ -1,4 +1,6 @@
 // La portada: el regalo se abre en cuatro toques y empieza la función.
+import { sonar } from '../sonido/efectos.js';
+import { detenerMusica, empezarMusica } from '../sonido/musica.js';
 import { ARBOL } from './arbol.js';
 import { nevar } from './nieve.js';
 import { $ } from './pagina.js';
@@ -13,18 +15,21 @@ let ocupado = false;
 
 const sacudir = async () => {
   $('gift').classList.add('shake');
+  sonar('sacudir');
   avisar('Algo se movió. Tócalo otra vez');
   await esperar(600);
 };
 
 const quitarMono = async () => {
   $('xmas').classList.add('s2');
+  sonar('liston');
   avisar('Una vez más');
   await esperar(700);
 };
 
 const sacarBoleto = async () => {
   $('xmas').classList.add('s3');
+  sonar('abrir');
   avisar('...');
   await esperar(800);
   $('xmas').classList.add('s4');
@@ -44,9 +49,11 @@ const contar = async () => {
   numero.textContent = 3;
   $('count').hidden = false;
   document.body.classList.remove('shut');
+  sonar('conteo');
   await esperar(1500);
   for (const siguiente of [2, 1]) {
     numero.textContent = siguiente;
+    sonar('conteo');
     await esperar(900);
   }
   $('count').hidden = true;
@@ -62,6 +69,7 @@ const empezarFuncion = async () => {
   $('xmas').hidden = true;
   await contar();
   $('cine').hidden = false;
+  empezarMusica();
   $('row').scrollLeft = 0;
 };
 
@@ -78,6 +86,7 @@ const tocar = async () => {
 
 const envolverDeNuevo = () => {
   toques = 0;
+  detenerMusica();
   $('xmas').className = '';
   $('gift').classList.remove('shake');
   for (const foco of $('tree').querySelectorAll('.b')) {

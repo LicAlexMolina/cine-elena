@@ -1,6 +1,8 @@
 // La pantalla de cine: pasa los momentos de una película al tocar.
 import { ESCENAS } from '../escenas/indice.js';
 import { Foro } from '../motor/foro.js';
+import { sonarMomento } from '../sonido/historia.js';
+import { detenerMusica, empezarMusica } from '../sonido/musica.js';
 import { texto } from '../textos.js';
 import { $ } from './pagina.js';
 
@@ -56,6 +58,7 @@ const mostrar = (indice) => {
   actual = indice;
   const momento = momentos[indice];
   momento.hacer?.(foro);
+  sonarMomento(momento);
   if (momento.carta) {
     escribirCarta(momento.carta);
     ponerFondoDeCarta(momento.foto);
@@ -75,6 +78,7 @@ const mostrar = (indice) => {
 const salir = () => {
   foro.detener();
   $('film').hidden = true;
+  empezarMusica();
   alSalir();
 };
 
@@ -93,6 +97,7 @@ export const reproducir = (claves, alTerminar) => {
   momentos = claves.flatMap((clave) => ESCENAS[clave].momentos);
   alSalir = alTerminar;
   $('film').hidden = false;
+  detenerMusica();
   mostrar(0);
   foro.iniciar();
   ultimoToque = Date.now();

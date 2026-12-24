@@ -49,6 +49,18 @@ button:focus-visible {
   outline: 3px solid var(--gold);
   outline-offset: -6px;
 }
+/* Arriba de las pantallas y abajo del telón. */
+#sonido {
+  position: fixed;
+  right: 4px;
+  bottom: max(2px, env(safe-area-inset-bottom));
+  z-index: 4;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  font-size: 18px;
+  opacity: 0.75;
+}
 /* Con el celular acostado no caben las escenas: se pide girarlo. */
 #girar {
   position: fixed;

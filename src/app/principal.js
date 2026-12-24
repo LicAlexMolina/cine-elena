@@ -1,7 +1,9 @@
 // Punto de entrada de index.html.
 import { pintarTextos } from '../textos.js';
+import { montarSonido } from './botonDeSonido.js';
 import { montarRegalo } from './regalo.js';
 
+montarSonido();
 montarRegalo();
 pintarTextos();
 
