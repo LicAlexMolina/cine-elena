@@ -109,8 +109,8 @@ export const TEXTOS = {
   carro_c1t: 'De ahí...',
   carro_c1s: 'Rumbo al cantabar',
   carro_salimos:
-    'De ahí, otra vez a tu carro: tú manejando, yo de copiloto, como ' +
-    'siempre, y Sebas y Héctor atrás.',
+    'De ahí, otra vez a tu carro: tú manejando, yo de copiloto, y Sebas y ' +
+    'Héctor atrás.',
   carro_molestan:
     'Y esos dos, todo el camino, molestando con que hacíamos bonita pareja.',
   carro_g_sebas: '¡Qué parejita!',
