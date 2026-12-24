@@ -25,6 +25,8 @@
   scrollbar-width: none;
 }
 #row article {
+  display: flex;
+  flex-direction: column;
   flex: 0 0 260px;
   scroll-snap-align: center;
   border-radius: 10px;
@@ -34,10 +36,12 @@
 }
 #row svg {
   display: block;
+  flex: none;
   width: 100%;
 }
+/* El botón va hasta abajo para que quede parejo en todos los pósters. */
 #row button {
-  margin-top: 10px;
+  margin-top: auto;
   min-height: 44px;
   width: 100%;
   border-radius: 99px;
@@ -46,13 +50,20 @@
   font-weight: 800;
 }
 #row div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   padding: 12px 16px 14px;
 }
+/* Todos los títulos apartan los mismos renglones: así el género empieza
+   a la misma altura aunque un título sea corto. */
 #row h2 {
+  --renglones: 2;
+  min-height: calc(var(--renglones) * 1.05em);
   font-size: 25px;
 }
 #row p {
-  margin: 5px 0 0;
+  margin: 5px 0 10px;
   font-size: 15px;
   font-weight: 700;
 }
@@ -74,13 +85,16 @@ nav button {
 @media (max-height: 640px) {
   #cine {
     gap: 8px;
-    padding: 12px 0;
+    padding: 8px 0 30px; /* abajo va la bocina */
   }
   #row {
     padding-inline: max(16px, calc(50vw - 100px));
   }
   #row article {
     flex-basis: 200px;
+  }
+  #row h2 {
+    font-size: 21px;
   }
 }
 /* En compu caben los cinco pósters: van centrados y sin flechas. */
@@ -95,6 +109,13 @@ nav button {
   #prev,
   #next {
     display: none;
+  }
+}
+/* Con los pósters más angostos, letra chica: ningún título pasa de dos
+   renglones. */
+@media (min-width: 1100px) and (max-width: 1365px) {
+  #row h2 {
+    font-size: 21px;
   }
 }
 #count {

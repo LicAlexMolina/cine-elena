@@ -145,6 +145,7 @@
   font-size: 27px;
 }
 #ticket p {
+  text-wrap: balance;
   margin: 4px 0 0;
   font-weight: 700;
   font-size: 15px;

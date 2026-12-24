@@ -40,7 +40,11 @@
   justify-content: center;
   gap: 4px;
 }
+/* La frase se centra en lo que sobra y el aviso no se mueve de abajo. */
 #say p {
+  flex: 1;
+  align-content: center;
+  text-wrap: balance;
   margin: 0;
   font-size: 19px;
   line-height: 1.28;
@@ -49,6 +53,12 @@
 #say small {
   font-size: 14px;
   color: #cbb8ea;
+}
+/* En pantallas bajitas, menos margen: caben cuatro renglones. */
+@media (max-height: 640px) {
+  #say {
+    padding-block: 8px;
+  }
 }
 #go {
   position: absolute;
@@ -71,14 +81,25 @@
   pointer-events: none;
 }
 #card h2 {
+  text-wrap: balance;
   font-size: 40px;
   color: var(--gold);
 }
 #card p {
+  text-wrap: balance;
   margin: 0;
   font-size: 19px;
 }
-/* Una página de la carta de Alex. */
+/* Una página de la carta de Alex. El título y el pie se quedan en su lugar
+   al cambiar de página: el alto de arriba deja lugar a la más larga. */
+#card.pagina {
+  justify-content: flex-start;
+  padding-top: max(20px, calc(50vh - 265px));
+  padding-bottom: 14px;
+}
+#card.pagina small {
+  margin-top: auto;
+}
 #card.pagina h2 {
   font-size: 34px;
 }
@@ -86,6 +107,7 @@
   font-size: 20px;
   line-height: 1.4;
   text-align: left;
+  text-wrap: wrap;
   white-space: pre-line;
   text-shadow: 0 1px 4px #0d0618;
 }
@@ -96,10 +118,7 @@
 #card:not(.pagina) small {
   display: none;
 }
-/* La foto de los dos, sola: el aviso va abajo para no taparlos. */
-#card.sola {
-  justify-content: flex-end;
-}
+/* La foto de los dos, sola. */
 #card.sola small {
   padding: 6px 16px;
   border-radius: 99px;
