@@ -53,12 +53,12 @@ const estabaLigando = (foro) => {
 
 const niEnCuenta = (foro) => {
   const { alex, elena } = foro.personajes;
-  foro.globos();
+  foro.globos(['elena', 'esc_g_confundida', 'piensa']);
   corazones(foro);
   alex.accion = 'Quietos';
   Object.assign(elena, {
     accion: 'Quietos',
-    gesto: { mira: 0, boca: 0.6, ceja: 0.2 },
+    gesto: { mira: 0.8, ceja: 0.4, duda: true },
   });
   foro.camara(450, 1560, 1250);
 };

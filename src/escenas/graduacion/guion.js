@@ -19,6 +19,8 @@ const X_ELENA_SALUDANDO = 850;
 // Con Sebas, Elena queda fuera de la toma del tío y Alex: ya se fue.
 const X_ELENA_CON_SEBAS = 990;
 const X_SEBAS = 1110;
+// A la derecha de Sebas, para que él no la tape.
+const X_KATIA = 1310;
 
 const ROPA_ALEX = 'Saco gris';
 const ROPA_ELENA = 'Suéter gris';
@@ -57,7 +59,7 @@ const preparar = (foro) => {
     gesto: VIENDO_EL_ESCENARIO,
   });
   foro.poner('katia', 1750, PISO_ESCENARIO, {
-    ropa: 'Pasarela',
+    ropa: 'Vestido de gala',
     z: ESCALA_ESCENARIO,
   });
   foro.camara(950, 1640, 1750, true);
@@ -65,8 +67,8 @@ const preparar = (foro) => {
 };
 
 const verElEscenario = (foro) => {
-  foro.caminar(foro.personajes.katia, 1230, PISO_ESCENARIO, {
-    velocidad: 200,
+  foro.caminar(foro.personajes.katia, X_KATIA, PISO_ESCENARIO, {
+    velocidad: 150,
     luego: 'Lucirse',
   });
   foro.camara(950, 1640, 1750);

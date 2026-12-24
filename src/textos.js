@@ -150,7 +150,8 @@ export const TEXTOS = {
   esc_frotar:
     'Y yo, todo un caballero, a frotarte la espalda para quitarte el frío.',
   esc_ligando: 'En mi cabeza, estaba ligando con todo.',
-  esc_g_ligando: 'Ya la hice',
+  esc_g_ligando: 'Movida arriesgada',
+  esc_g_confundida: '¿?',
   esc_nada:
     'Tú ni en cuenta. Para ti, solo te estaban quitando el frío. Y así ' +
     'acabó la noche.',
