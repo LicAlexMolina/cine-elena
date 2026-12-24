@@ -1,6 +1,6 @@
-// El final del regalo: los viejitos de La Jolla otra vez, la carta de Alex
-// con la foto de los dos de fondo, y "Próximamente". La carta se escribe
-// en textos.js (`fin_carta_1` a `fin_carta_4`).
+// El final del regalo: los viejitos de La Jolla otra vez, la foto de los
+// dos, la carta de Alex encima de ella y "Próximamente". La carta se
+// escribe en textos.js (`fin_carta_1` a `fin_carta_4`).
 import { corazones } from '../comun/efectos.js';
 import { FONDO_RESTAURANTE } from '../maratonJolla/fondos.js';
 import '../maratonJolla/gente.js';
@@ -39,6 +39,7 @@ const paginaDeCarta = (numero) => ({
 export const final = {
   momentos: [
     { texto: 'fin_viejitos', hacer: verALosViejitos },
+    { fotoSola: FOTO_DE_LOS_DOS, pie: 'fin_foto_pie' },
     paginaDeCarta(1),
     paginaDeCarta(2),
     paginaDeCarta(3),

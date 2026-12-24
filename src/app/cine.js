@@ -44,6 +44,14 @@ const ponerPie = (pie) => {
   $('card').querySelector('small').textContent = pie ? texto(pie) : '';
 };
 
+// Una foto sola: clara, sin título ni frase. Se recorre un poco a la
+// izquierda para que en el celular salgan los dos.
+const ponerFotoSola = (foto) => {
+  $('card').querySelector('h2').textContent = '';
+  $('card').querySelector('p').textContent = '';
+  $('card').style.background = `url(${foto}) 44% center / cover`;
+};
+
 const mostrar = (indice) => {
   actual = indice;
   const momento = momentos[indice];
@@ -52,12 +60,16 @@ const mostrar = (indice) => {
     escribirCarta(momento.carta);
     ponerFondoDeCarta(momento.foto);
     ponerPie(momento.pie);
+  } else if (momento.fotoSola) {
+    ponerFotoSola(momento.fotoSola);
+    ponerPie(momento.pie);
   } else {
     const frase = texto(momento.texto);
     $('line').textContent = frase;
     $('line').style.fontSize = tamanoDeLetra(frase);
   }
-  $('card').classList.toggle('h', !momento.carta);
+  $('card').classList.toggle('sola', Boolean(momento.fotoSola));
+  $('card').classList.toggle('h', !momento.carta && !momento.fotoSola);
 };
 
 const salir = () => {

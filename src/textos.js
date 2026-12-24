@@ -623,6 +623,7 @@ export const TEXTOS = {
   fin_viejitos:
     '¿Te acuerdas de los viejitos de La Jolla? Ese día nos vimos y ' +
     'entendimos que algún día podríamos ser nosotros.',
+  fin_foto_pie: 'Toca para seguir', // la foto de los dos, sola
   fin_carta_t: 'Para Elena',
   // La carta de Alex, en cuatro páginas. `\n` es un salto de línea.
   fin_carta_1:

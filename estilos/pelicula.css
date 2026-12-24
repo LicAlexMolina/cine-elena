@@ -96,6 +96,15 @@
 #card:not(.pagina) small {
   display: none;
 }
+/* La foto de los dos, sola: el aviso va abajo para no taparlos. */
+#card.sola {
+  justify-content: flex-end;
+}
+#card.sola small {
+  padding: 6px 16px;
+  border-radius: 99px;
+  background: #0d0618;
+}
 #card.h {
   opacity: 0;
 }
