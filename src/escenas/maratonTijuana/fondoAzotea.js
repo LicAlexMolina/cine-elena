@@ -26,7 +26,8 @@ height="${alto}" fill="#6b5a7a"/>`,
 const DECK = `<rect x="-2000" y="1000" width="5000" height="900"
 fill="#b5794a"/>${[1060, 1140, 1240, 1360]
   .map((y) => `<path d="M-2000 ${y}H3000" stroke="#8a5a33" stroke-width="6"/>`)
-  .join('')}`;
+  .join('')}<rect x="-2000" y="980" width="5000" height="20" fill="#6b4426"
+stroke="${O}" stroke-width="3"/>`;
 
 export const FONDO_AZOTEA = `${cielo(
   'cieloAzotea',
@@ -39,6 +40,4 @@ export const FONDO_AZOTEA = `${cielo(
   380,
   60,
 )}<g id="gente"></g>${mesa(470, ARRIBA_MESA, 620, '#8a5a33')}
-${vaso(380, ARRIBA_MESA, '#e8a33d')}${vaso(560, ARRIBA_MESA, '#7a3b1e')}
-<rect x="-2000" y="980" width="5000" height="20" fill="#6b4426"
-stroke="${O}" stroke-width="3"/>`;
+${vaso(380, ARRIBA_MESA, '#e8a33d')}${vaso(560, ARRIBA_MESA, '#7a3b1e')}`;

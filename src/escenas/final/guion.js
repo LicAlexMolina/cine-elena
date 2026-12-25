@@ -2,7 +2,7 @@
 // dos, la carta de Alex encima de ella y "Próximamente". La carta se
 // escribe en textos.js (`fin_carta_1` a `fin_carta_4`).
 import { corazones } from '../comun/efectos.js';
-import { FONDO_RESTAURANTE } from '../maratonJolla/fondos.js';
+import { FONDO_RESTAURANTE } from '../maratonJolla/fondoRestaurante.js';
 import '../maratonJolla/gente.js';
 
 const PISO = 1540;

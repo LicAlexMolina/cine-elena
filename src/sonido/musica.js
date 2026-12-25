@@ -1,10 +1,14 @@
 // La cajita musical de la cartelera y del final: una melodía original que
 // se repite. Cada renglón es un compás de tres tiempos.
-import { ahora, crearCanal, tocarNota } from './audio.js';
+import { ahora, crearCanal, cuandoSeRenueve, tocarNota } from './audio.js';
 
 const SEGUNDOS_POR_TIEMPO = 0.72;
 const SEGUNDOS_POR_COMPAS = 3 * SEGUNDOS_POR_TIEMPO;
 const VOLUMEN = 0.32;
+// Durante una película la música no se detiene, solo baja hasta no oírse:
+// tras un rato de silencio total, el iPhone apaga el audio. Con 0.06 se
+// oiría bajita de fondo.
+const VOLUMEN_EN_PELICULA = 0.002;
 const SEGUNDOS_PARA_APAGARSE = 0.8;
 const ANTICIPACION = 0.3; // se programa un poco antes para no atrasarse
 
@@ -37,6 +41,7 @@ const COMPASES = [
 ];
 
 let canal = null;
+let volumenActual = VOLUMEN;
 let reloj = null;
 
 const aFrecuencia = (midi) => 440 * 2 ** ((midi - 69) / 12);
@@ -70,17 +75,36 @@ const programar = (indice, inicio) => {
   reloj = setTimeout(() => programar(indice + 1, siguiente), faltan * 1000);
 };
 
-/** Empieza la música; si ya está sonando, la deja seguir. */
-export const empezarMusica = () => {
-  if (canal || ahora() === null) return;
-  canal = crearCanal(VOLUMEN);
+const cambiarVolumen = (volumen) => {
+  volumenActual = volumen;
+  canal?.gain.setTargetAtTime(volumen, ahora(), SEGUNDOS_PARA_APAGARSE / 4);
+};
+
+const arrancar = () => {
+  canal = crearCanal(volumenActual);
   programar(0, ahora() + ANTICIPACION);
 };
+
+/** Empieza la música; si ya está sonando, la sube a su volumen normal. */
+export const empezarMusica = () => {
+  if (ahora() === null) return;
+  cambiarVolumen(VOLUMEN);
+  if (!canal) arrancar();
+};
+
+/** La baja para ver una película, sin detenerla. */
+export const bajarMusica = () => cambiarVolumen(VOLUMEN_EN_PELICULA);
 
 /** Baja la música poco a poco hasta apagarla. */
 export const detenerMusica = () => {
   if (!canal) return;
   clearTimeout(reloj);
-  canal.gain.setTargetAtTime(0, ahora(), SEGUNDOS_PARA_APAGARSE / 4);
+  cambiarVolumen(0);
   canal = null;
 };
+
+cuandoSeRenueve(() => {
+  if (!canal) return;
+  clearTimeout(reloj);
+  arrancar();
+});

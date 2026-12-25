@@ -133,6 +133,23 @@ export const alex = {
       piernas: '#2a2a2f',
       zapato: '#1b1a1c',
     },
+    // Sin playera: el torso va del color de la piel.
+    'Traje de baño azul': {
+      top: '#fdb27c',
+      manga: null,
+      largo: 0,
+      escote: 2,
+      piernas: '#2f6fc4',
+      corto: 1,
+      zapato: '#fdb27c',
+    },
+    'Camisa y jeans negros': {
+      top: '#24345a',
+      manga: '#24345a',
+      largo: 1,
+      piernas: '#1f1d23',
+      zapato: '#fbf5ea',
+    },
     'Camisa azul oscuro': {
       top: '#24345a',
       manga: '#24345a',

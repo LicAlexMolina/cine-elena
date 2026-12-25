@@ -173,7 +173,8 @@ const fotosConTodos = (foro) => {
       x,
       piso: PISO_PUBLICO,
       lado,
-      accion: 'Lucirse',
+      // Con los brazos abajo: levantados se tapaban la cara entre ellos.
+      accion: 'Quietos',
       gesto: { boca: 0.9 },
     });
   }

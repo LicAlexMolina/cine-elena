@@ -14,11 +14,24 @@ export const quieto = (t) => ({
   rd: 2,
   dir: 0,
 });
-// Sentado de frente: los muslos se abren un poco y las espinillas bajan.
-// Con las piernas dobladas los pies quedan SUBIR_PIES_SENTADO más arriba
-// que de pie, así que la escena baja el `piso` esa cantidad.
-const PIERNAS_SENTADO = { pi: -35, ri: 8, pd: 35, rd: -8 };
-export const SUBIR_PIES_SENTADO = 28;
+// Sentado de frente: el muslo apunta hacia quien mira y se ve más corto.
+// `encoge` es cuánto se acorta. Por eso los pies quedan SUBIR_PIES_SENTADO
+// más arriba que de pie, y la escena baja el `piso` esa cantidad.
+const ENCOGE_MUSLO = 0.62;
+const LARGO_MUSLO = 182;
+const ESCALA_DE_LA_GENTE = 0.8; // la de foro.js
+const PIERNAS_SENTADO = {
+  pi: -20,
+  ri: 3,
+  pd: 20,
+  rd: -3,
+  encoge: ENCOGE_MUSLO,
+};
+export const SUBIR_PIES_SENTADO = Math.round(
+  LARGO_MUSLO * ENCOGE_MUSLO * ESCALA_DE_LA_GENTE,
+);
+
+const bocaAbajo = (t) => ({ ...quieto(t), bi: -46, ci: 86, bd: 46, cd: -86 });
 
 export const ACCIONES = {
   Saludar: (t, s) => ({
@@ -243,11 +256,76 @@ export const ACCIONES = {
     bd: 12,
     cd: -35,
   }),
+  // La mano sobre la pierna de quien tiene al lado, los dos sentados.
+  'Mano en la pierna': (t, s) => {
+    const otraMano = { bi: -12, ci: 35, bd: 12, cd: -35 };
+    const mano = s < 0 ? { bi: -24, ci: -28 } : { bd: 24, cd: 28 };
+    return { ...quieto(t), ...PIERNAS_SENTADO, ...otraMano, ...mano };
+  },
+  // Le acaricia el cabello a quien está acostado en sus piernas.
+  'Acariciar sentado': (t) => {
+    const caricia = Math.sin(t * 2);
+    return {
+      ...quieto(t),
+      ...PIERNAS_SENTADO,
+      cab: 5,
+      bi: -16,
+      ci: 14,
+      bd: 62 + caricia * 14,
+      cd: -96 + caricia * 8,
+    };
+  },
+  // De lado, con las rodillas dobladas y las manos juntas. La escena la
+  // gira para que quede acostada.
+  Acostada: (t) => ({
+    ...quieto(t),
+    ...PIERNAS_SENTADO,
+    cab: 0,
+    bi: -12,
+    ci: 40,
+    bd: 12,
+    cd: -40,
+  }),
+  // Acostado de frente, apoyado en los codos. De los hombros para atrás lo
+  // dibuja la escena.
+  'Boca abajo': (t, s) => ({
+    ...bocaAbajo(t),
+    cab: s * 3 + Math.sin(t * 1.3) * 2,
+  }),
+  // Le pasa el brazo derecho por la espalda a quien tiene al lado.
+  'Boca abajo abrazando': (t) => ({
+    ...bocaAbajo(t),
+    cab: 7 + Math.sin(t * 1.3),
+    bd: 78,
+    cd: 96,
+  }),
+  'Boca abajo recargada': (t) => ({
+    ...bocaAbajo(t),
+    cab: -13 + Math.sin(t * 1.3),
+  }),
+  // La cabeza descansa sobre las manos; `baja` la acerca a la toalla.
+  'Dormir boca abajo': (t, s) => ({
+    ...quieto(t),
+    baja: 78 + Math.sin(t * 1.6) * 2,
+    cab: s * 9,
+    bi: -50,
+    ci: 86,
+    bd: 50,
+    cd: -86,
+  }),
+  // Toca una puerta con los nudillos, del lado derecho.
+  'Tocar la puerta': (t) => ({
+    ...quieto(t),
+    bd: 62,
+    cd: 112 + Math.max(0, Math.sin(t * 9)) * 16,
+  }),
+  // Ni se mueve: los brazos caídos y la cabeza quieta.
+  Paralizado: (t) => ({ ...quieto(t), cab: 3, bi: -9, ci: -3, bd: 9, cd: 3 }),
   Quietos: quieto,
 };
 
 // Las mismas acciones de los brazos, pero sentado: 'Alegar sentado', etc.
-for (const nombre of ['Alegar', 'Señalar', 'De la mano']) {
+for (const nombre of ['Alegar', 'Señalar', 'De la mano', 'Abrazar']) {
   const dePie = ACCIONES[nombre];
   ACCIONES[`${nombre} sentado`] = (t, s) => ({
     ...dePie(t, s),

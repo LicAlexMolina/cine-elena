@@ -2,7 +2,7 @@
 import { ESCENAS } from '../escenas/indice.js';
 import { Foro } from '../motor/foro.js';
 import { sonarMomento } from '../sonido/historia.js';
-import { detenerMusica, empezarMusica } from '../sonido/musica.js';
+import { bajarMusica, empezarMusica } from '../sonido/musica.js';
 import { texto } from '../textos.js';
 import { $ } from './pagina.js';
 
@@ -97,7 +97,7 @@ export const reproducir = (claves, alTerminar) => {
   momentos = claves.flatMap((clave) => ESCENAS[clave].momentos);
   alSalir = alTerminar;
   $('film').hidden = false;
-  detenerMusica();
+  bajarMusica();
   mostrar(0);
   foro.iniciar();
   ultimoToque = Date.now();

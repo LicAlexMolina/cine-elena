@@ -8,6 +8,9 @@ import { FONDO } from './fondo.js';
 
 const X_ALEX_BANCA = 370;
 const X_ELENA_BANCA = 590;
+// Más juntos, para que la mano alcance su pierna.
+const X_ALEX_CERCA = 395;
+const X_ELENA_CERCA = 565;
 
 const PISO_CAMINO = 1520;
 const X_PIQUITO_ALEX = 380;
@@ -55,13 +58,17 @@ const laManoEnTuPierna = (foro) => {
   const { alex, elena } = foro.personajes;
   foro.globos();
   Object.assign(alex, {
-    accion: 'De la mano sentado',
+    x: X_ALEX_CERCA,
+    piso: PISO_BANCA + 1, // delante de ella, para que se vea su mano
+    accion: 'Mano en la pierna',
     gesto: { mira: 0.8, boca: 0.4, ceja: 0.7 },
   });
   Object.assign(elena, {
+    x: X_ELENA_CERCA,
     accion: 'Sentado',
     gesto: { mira: -0.8, boca: 0.7, ceja: 0.3 },
   });
+  foro.ordenar();
   corazones(foro, [480, 760]);
   foro.camara(480, 1690, 1300);
 };
@@ -113,7 +120,7 @@ const meRobasUnBeso = (foro) => {
 
 const nuestroPrimerBeso = (foro) => {
   foro.personajes.alex.gesto = { mira: 0.8, ojo: 0, boca: 0.3 };
-  corazones(foro, [440, 700], [300, 900], [580, 880]);
+  corazones(foro, [440, 660], [230, 720], [650, 720]);
 };
 
 const nosSigues = (foro) => {

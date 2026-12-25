@@ -1,12 +1,12 @@
 // Película 2, escena 9: el balconcito, su primer beso de verdad. Escena 10:
 // la mañana siguiente y la despedida. Todo con discreción.
 import { corazones } from '../comun/efectos.js';
+import { PISO_BANCA } from '../comun/escenografia.js';
 import { ROPA_BODA } from '../bodaFiesta/guion.js';
 import { FONDO_BALCON } from './fondoBalcon.js';
 import { FONDO_CUARTO } from './fondoCuarto.js';
 
 const PISO = 1560;
-const PISO_SILLON = 1640;
 const X_ALEX = 380;
 const X_ELENA = 580;
 const X_ALEX_BESO = 420;
@@ -21,44 +21,52 @@ const X_ELENA_PUERTA = 1000;
 
 const prepararBalcon = (foro) => {
   foro.montar(FONDO_BALCON);
-  foro.poner('alex', X_ALEX, PISO_SILLON, {
+  foro.poner('alex', X_ALEX, PISO_BANCA, {
     ropa: ROPA_BODA.alex,
     lado: 1,
-    accion: 'Quietos',
+    accion: 'Sentado',
   });
-  foro.poner('elena', X_ELENA, PISO_SILLON, {
+  foro.poner('elena', X_ELENA, PISO_BANCA, {
     ropa: ROPA_BODA.elena,
     lado: -1,
-    accion: 'Quietos',
+    accion: 'Sentado',
   });
-  foro.camara(450, 1600, 1500, true);
+  foro.camara(480, 1700, 1500, true);
   foro.ordenar();
 };
 
 const nosVemosALosOjos = (foro) => {
   const { alex, elena } = foro.personajes;
   Object.assign(alex, {
-    accion: 'De la mano',
+    x: X_ALEX + 20,
+    piso: PISO_BANCA + 1, // delante de ella, para que se vea su mano
+    accion: 'Mano en la pierna',
     gesto: { mira: 0.8, boca: 0.3, ceja: 0.6 },
   });
-  elena.gesto = { mira: -0.8, boca: 0.3, ceja: 0.6 };
-  foro.camara(480, 1450, 1000);
+  Object.assign(elena, {
+    x: X_ELENA - 10,
+    gesto: { mira: -0.8, boca: 0.3, ceja: 0.6 },
+  });
+  foro.ordenar();
+  foro.camara(480, 1690, 1250);
 };
 
 const nuestroPrimerBeso = (foro) => {
   const { alex, elena } = foro.personajes;
   Object.assign(alex, {
     x: X_ALEX_BESO,
-    accion: 'Abrazar',
+    piso: PISO_BANCA,
+    accion: 'Abrazar sentado',
     gesto: { mira: 0.8, ojo: 0 },
   });
   Object.assign(elena, {
     x: X_ELENA_BESO,
-    accion: 'Abrazar',
+    accion: 'Abrazar sentado',
     gesto: { mira: -0.8, ojo: 0 },
   });
-  corazones(foro, [475, 720], [300, 900], [650, 880]);
-  foro.camara(475, 1450, 1000);
+  foro.ordenar();
+  corazones(foro, [475, 740], [270, 800], [690, 790]);
+  foro.camara(475, 1690, 1250);
 };
 
 const nosMetimosAlCuarto = (foro) => {
@@ -131,7 +139,7 @@ const nosAbrazamos = (foro) => {
 export const bodaAirbnb = {
   momentos: [
     { carta: ['boda_c4t', 'boda_c4s'], hacer: prepararBalcon },
-    { texto: 'boda_balcon', hacer: (foro) => foro.camara(450, 1600, 1500) },
+    { texto: 'boda_balcon', hacer: (foro) => foro.camara(480, 1700, 1500) },
     { texto: 'boda_sillon', hacer: nosVemosALosOjos },
     { texto: 'boda_beso', hacer: nuestroPrimerBeso },
     { texto: 'boda_cuarto', hacer: nosMetimosAlCuarto },

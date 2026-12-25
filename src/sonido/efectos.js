@@ -62,6 +62,7 @@ const EFECTOS = {
     tocarNota({ frecuencia: 480, hasta: 960, dura: 0.2, volumen: 0.28 }),
   // Los tres brincos van al ritmo de la animación de estilos/carro.css.
   bache: () => [0.2, 0.65, 1.1].forEach((espera) => golpe(espera)),
+  tocarPuerta: () => [0, 0.22, 0.44].forEach((espera) => golpe(espera, 0.4)),
   brillo: () => campanitas([1175, 1480, 1760], 0.1, 0.07),
 
   // El juego de los castores; `brincos` va al ritmo de estilos/julio.css.

@@ -87,7 +87,7 @@ export const brazo = (q, k, r, h, a, b, lado, apunta) => {
 };
 export const torso = (k, r) => {
   const { hombro: s, cintura: w, cadera: c, torso: T } = k,
-    escote = r.cuello ? 22 : k.hombro < 70 ? 78 : 34;
+    escote = r.escote || (r.cuello ? 22 : k.hombro < 70 ? 78 : 34);
   const fig = (a = 0) =>
     `M${-24 - a} -6Q${-s} -2 ${-s - 8} 18L${-w} ${T * 0.56}Q${-w - 2} ${T * 0.75} ${-c} ${T}H${c}Q${w + 2} ${T * 0.75} ${w} ${T * 0.56}L${s + 8} 18Q${s} -2 ${24 + a} -6Q0 ${escote} ${-24 - a} -6Z`;
   let x = `<path d="M-34 -8H34L26 50H-26Z" fill="${k.piel}"/>`;

@@ -52,7 +52,7 @@ const yoEnElCarro = (foro) => {
   foro.ambiente('rodando');
   foro.poner('alex', 630, PISO_CARRO, {
     ropa: ROPA_CARRERA.alex,
-    accion: 'Manejar',
+    accion: 'Quietos', // sus manos están en el volante de kicks.js
     gesto: { mira: 0, boca: 0.5, ceja: 1.1 },
   });
   foro.poner('elena', 270, PISO_CARRO, {
@@ -108,7 +108,12 @@ const prepararCarrera = (foro) => {
     lado: -1,
     oculto: true,
   });
-  foro.poner('fer', 900, PISO + 60, { accion: 'Saludar', oculto: true });
+  // Saluda con el brazo de afuera, para no taparle la cara a Elena.
+  foro.poner('fer', 900, PISO + 60, {
+    accion: 'Saludar',
+    lado: -1,
+    oculto: true,
+  });
   foro.camara(450, 1600, 1500, true);
   foro.ordenar();
 };

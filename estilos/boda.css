@@ -32,3 +32,26 @@
 .twinkie #twinkie {
   display: inline;
 }
+/* Los dos carros de lado: el paisaje pasa hacia atrás y ellos avanzan. */
+.rodando .arbolesLejos {
+  animation: pasarPaisaje 7s linear infinite;
+}
+.rodando .arbolesCerca {
+  animation: pasarPaisaje 3.2s linear infinite;
+}
+.rodando .hoyos {
+  animation: pasarPaisaje 1.8s linear infinite;
+}
+@keyframes pasarPaisaje {
+  to {
+    transform: translateX(-600px);
+  }
+}
+.rodando .llanta {
+  animation: girarLlanta 0.7s linear infinite;
+}
+@keyframes girarLlanta {
+  to {
+    transform: rotate(360deg);
+  }
+}

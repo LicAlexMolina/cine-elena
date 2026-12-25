@@ -8,6 +8,14 @@ let contexto = null;
 let general = null;
 let silenciado = false;
 
+// Safari a veces congela el audio y ya no revive con `resume`: su reloj
+// deja de avanzar. Si pasa en dos toques, en el siguiente se hace uno
+// nuevo; con uno solo no basta, porque a veces nada más tarda en prender.
+const MS_PARA_REVISAR = 900;
+const FALLAS_PARA_RENOVAR = 2;
+let fallas = 0;
+let alRenovar = () => {};
+
 const crearContexto = () => {
   contexto = new AudioContext();
   general = contexto.createGain();
@@ -17,6 +25,25 @@ const crearContexto = () => {
   general.connect(compresor).connect(contexto.destination);
 };
 
+const reanudar = () => contexto.resume().catch(() => {});
+
+const renovarContexto = () => {
+  contexto.close().catch(() => {});
+  crearContexto();
+  fallas = 0;
+  alRenovar();
+};
+
+const revisarReloj = () => {
+  const revisado = contexto;
+  const antes = contexto.currentTime;
+  setTimeout(() => {
+    if (document.hidden || revisado !== contexto) return;
+    if (contexto.currentTime === antes) fallas += 1;
+    else fallas = 0;
+  }, MS_PARA_REVISAR);
+};
+
 /** Prende el audio. Solo funciona dentro de un toque: así lo piden los
  * navegadores. */
 const activar = () => {
@@ -24,13 +51,20 @@ const activar = () => {
   // Sin esto, un iPhone en modo silencio no toca nada.
   if (navigator.audioSession) navigator.audioSession.type = 'playback';
   if (!contexto) crearContexto();
-  if (contexto.state !== 'running') contexto.resume();
+  else if (fallas >= FALLAS_PARA_RENOVAR) renovarContexto();
+  if (contexto.state !== 'running') reanudar();
+  revisarReloj();
 };
 
 const alCambiarDePestana = () => {
   if (!contexto) return;
-  if (document.hidden) contexto.suspend();
-  else contexto.resume();
+  if (document.hidden) contexto.suspend().catch(() => {});
+  else reanudar();
+};
+
+/** Avisa cuando hubo que hacer un audio nuevo: lo que sonaba se perdió. */
+export const cuandoSeRenueve = (funcion) => {
+  alRenovar = funcion;
 };
 
 /** Deja listo el audio para que empiece con el primer toque. */

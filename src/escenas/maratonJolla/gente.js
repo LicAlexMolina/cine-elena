@@ -1,5 +1,5 @@
 // La gente de La Jolla: la señora que vendía cosas, la mesera güerita de
-// negro y la pareja de viejitos.
+// negro, la pareja de viejitos y la familia del restaurante.
 import { extra } from '../../personajes/relleno.js';
 import { PIEL_CLARA, PIEL_MEDIA } from '../comun/gente.js';
 
@@ -71,4 +71,34 @@ extra(
     piernas: '#3f5f8f',
     zapato: '#fbf5ea',
   },
+);
+
+// La familia: papá, mamá y dos hijos.
+const ropaSencilla = (color, piernas) => ({
+  top: color,
+  manga: color,
+  largo: 0.42,
+  piernas,
+  zapato: '#fbf5ea',
+});
+
+extra(
+  'papa',
+  { ...PIEL_CLARA, pelo: '#8a5a3a' },
+  ropaSencilla('#3f6fb5', '#a59a8a'),
+);
+extra(
+  'mamaDeLaFamilia',
+  { ...PIEL_CLARA, pelo: '#c98f4e', largo: 1 },
+  ropaSencilla('#e86f8f', '#5b83b8'),
+);
+extra(
+  'hijo',
+  { ...PIEL_CLARA, pelo: '#a5703f' },
+  ropaSencilla('#4f8f4a', '#3a3a4a'),
+);
+extra(
+  'hija',
+  { ...PIEL_CLARA, pelo: '#d9a860', largo: 1 },
+  ropaSencilla('#f2c230', '#5b83b8'),
 );

@@ -4,14 +4,13 @@
 import { texto } from '../../textos.js';
 import { corazones } from '../comun/efectos.js';
 import { escribir } from '../comun/escenografia.js';
-import { FONDO_AEROPUERTO } from '../maratonTijuana/fondoAeropuerto.js';
+import { irEnLaKicks, pararseEnLlegadas } from '../comun/llegadas.js';
 import { FONDO_CUARTO_DIA } from '../maratonTijuana/fondoCuarto.js';
 import { ROPA_TIJUANA } from '../maratonTijuana/guion.js';
 import { FONDO_VALLE } from './fondoValle.js';
 import './gente.js';
 import { CENTRO_JUEGO, JUEGO } from './juego.js';
 
-const PISO = 1540;
 const PISO_CAMA = 1640;
 const PISO_MESA = 1590;
 const INTENTOS_ANTES_DE_LA_HISTORIA = 5;
@@ -36,22 +35,15 @@ const escribirJuego = (foro) => {
   escribir(foro, 'juegoSi2', texto('jul_juego_si'));
 };
 
-const prepararAeropuerto = (foro) => {
-  foro.montar(FONDO_AEROPUERTO);
-  foro.poner('alex', 600, PISO, {
-    ropa: ROPA_TIJUANA.alex,
-    lado: 1,
-    accion: 'Saludar',
-  });
-  foro.poner('elena', 800, PISO, {
-    ropa: ROPA_TIJUANA.elena,
-    lado: -1,
-    accion: 'Abrazar',
-    gesto: { ojo: 0, boca: 0.9 },
-  });
-  corazones(foro, [700, 760]);
-  foro.camara(700, 1600, 1350, true);
-  foro.ordenar();
+const llegasATijuana = (foro) => pararseEnLlegadas(foro, ROPA_TIJUANA);
+
+const directoALaFiesta = (foro) => {
+  irEnLaKicks(foro, ROPA_TIJUANA);
+  const { alex, elena } = foro.personajes;
+  alex.gesto = { mira: -0.6, boca: 0.9, ceja: 0.5 };
+  elena.gesto = { mira: 0.8, boca: 1, ceja: 0.5 };
+  corazones(foro, [450, 520]);
+  foro.camara(450, 1420, 1500, true);
 };
 
 const prepararCuarto = (foro) => {
@@ -124,7 +116,7 @@ const prepararValle = (foro) => {
 // Brindan los de las orillas, con el brazo de afuera, para no taparle la
 // cara a nadie; Elena y Alex se ven el uno al otro.
 const brindamos = (foro) => {
-  const { alex, elena } = foro.personajes;
+  const { alex, elena, sebas } = foro.personajes;
   for (const [clave, x] of MESA_VALLE) {
     Object.assign(foro.personajes[clave], {
       accion: 'Brindar',
@@ -132,6 +124,7 @@ const brindamos = (foro) => {
       gesto: { boca: 1 },
     });
   }
+  sebas.accion = 'Quietos';
   Object.assign(alex, { accion: 'Quietos', gesto: { mira: 0.8, boca: 1 } });
   Object.assign(elena, { accion: 'Quietos', gesto: { mira: -0.8, boca: 1 } });
   foro.globos(['alex', 'jul_g_salud']);
@@ -141,9 +134,9 @@ const brindamos = (foro) => {
 
 export const julio = {
   momentos: [
-    { carta: ['jul_c1t', 'jul_c1s'], hacer: prepararAeropuerto },
-    { texto: 'jul_invitacion', hacer: (foro) => foro.camara(700, 1600, 1350) },
-    { texto: 'jul_aeropuerto', hacer: (foro) => foro.camara(700, 1600, 1350) },
+    { carta: ['jul_c1t', 'jul_c1s'], hacer: llegasATijuana },
+    { texto: 'jul_invitacion' },
+    { texto: 'jul_aeropuerto', hacer: directoALaFiesta },
     { carta: ['jul_c2t', 'jul_c2s'] },
     { carta: ['jul_c3t', 'jul_c3s'], hacer: prepararCuarto },
     { texto: 'jul_manana', hacer: (foro) => foro.camara(450, 1600, 1500) },

@@ -406,14 +406,17 @@ export const TEXTOS = {
   mar_g_claro: '¡Claro que sí!',
   mar_chat_nombre: 'Elena',
 
-  // Película 3, escena 2: el aeropuerto de Tijuana
-  mar_c2t: 'Jueves en la noche',
+  // Película 3, escena 2: llegadas del aeropuerto de Tijuana
+  mar_llegadas_letrero: 'Llegadas', // letrero del aeropuerto
+  mar_c2t: 'Viernes en la noche',
   mar_c2s: 'Aeropuerto de Tijuana',
-  mar_aeropuerto: 'Te recogí en la noche en el aeropuerto de Tijuana.',
+  mar_aeropuerto:
+    'Te recogí en la noche en mi Kicks blanca, en la rampita de llegadas ' +
+    'del aeropuerto.',
   mar_g_hola: '¡Hola!',
   mar_nervios:
-    'Los dos nerviosos: era la primera vez que nos veíamos desde la boda. Ni ' +
-    'de la mano nos tomábamos.',
+    'Yo manejando y tú de copiloto, los dos con pena: no nos veíamos desde ' +
+    'la boda. Ni de la mano nos tomábamos.',
 
   // Película 3, escena 3: Tacos del Sam
   mar_tacos_letrero: 'Tacos del Sam', // letrero del local
@@ -433,20 +436,28 @@ export const TEXTOS = {
     'tratamos como pareja.',
 
   // Película 3, escena 5: el rooftop
-  mar_c3t: 'Viernes',
+  mar_c3t: 'Sábado',
   mar_c3s: 'Paseando por Tijuana',
-  mar_rooftop:
-    'Al otro día te paseé por Tijuana y te llevé a una cervecería en un ' +
-    'rooftop, toda de maderita.',
+  mar_centro:
+    'Al otro día te paseé en mi carro por el centro de Tijuana. Pasamos por ' +
+    'el arco del reloj.',
+  mar_rooftop: 'Y te llevé a una cervecería en un rooftop, toda de maderita.',
   mar_cerveza: 'Y te hice probar cerveza artesanal.',
   mar_g_cerveza: '¿Qué tal?',
   mar_g_rica: '¡Rica!',
 
-  // Película 3, escena 6: la cena en Zuke
+  // Película 3, escena 6: se arreglan para la cena en Zuke
+  mar_arreglo:
+    'En la noche teníamos reservación en Zuke, de sushi. Nos arreglamos en mi ' +
+    'casa: yo en mi cuarto y tú en el de mi hermana.',
+  mar_lista: 'Te toqué la puerta: "¿Ya estás lista?". Y tú: "Sí, abre".',
+  mar_g_lista: '¿Ya estás lista?',
+  mar_g_abre: 'Sí, abre',
+  mar_sueter: 'Abrí. Y ahí estabas tú, con ese suéter gris.',
+  mar_paralizado:
+    'Me quedé paralizado. Qué guapa te veías. Y yo, totalmente enamorado.',
   mar_zuke_letrero: 'Zuke',
-  mar_zuke:
-    'En la noche teníamos reservación en Zuke, de sushi. Te cambiaste y nos ' +
-    'fuimos a cenar.',
+  mar_zuke: 'Y así nos fuimos a cenar a Zuke.',
   mar_pareja:
     'Ya éramos más ligadores: de la manita, dándonos besitos. Como pareja.',
 
@@ -508,8 +519,8 @@ export const TEXTOS = {
     'acuerdo cuál era cuál.',
   mar_g_focas: 'Esa es foca',
   mar_senora:
-    'Una señora que vendía cosas te felicitó por la medalla. Y tú, de lo ' +
-    'más metida: "Yeah, it was tiring".',
+    'Una señora que vendía cosas te felicitó por la medalla. Y tú te ' +
+    'tomaste en serio el papel de maratonista: "Yeah, it was tiring".',
   // En San Diego la gente les habló en inglés: estos globos van así.
   mar_g_senora: 'Congrats!',
   mar_g_cansado: 'It was tiring!',
@@ -520,18 +531,26 @@ export const TEXTOS = {
   mar_marcador_alex: 'Alex',
   mar_marcador_bigote: '(el bigote)',
   mar_banca:
-    'Esperando la reservación nos sentamos en una banca, y te acostaste en ' +
-    'mis piernas.',
+    'Esperando la reservación nos sentamos en una banca. Te acostaste en mis ' +
+    'piernas y yo te acariciaba el cabello.',
 
   // Película 3, escena 13: el restaurante con vista al mar
   mar_restaurante:
-    'Subimos unas escaleras al restaurante, con vista al mar. Y otra vez: a ' +
-    'ti te felicitaron por la medalla.',
+    'Subimos unas escaleras al restaurante, con vista al mar. Y una familia ' +
+    'te vio la medalla: "Hey, you ran the half marathon?".',
+  mar_g_corriste: 'You ran the half?',
+  mar_papel:
+    'Y tú, otra vez en tu papel de maratonista: que sí, que claro. Y te ' +
+    'felicitaron todos.',
+  mar_g_corri: 'Yes, I did!',
+  mar_g_familia: 'Congrats!',
+  mar_mesera: 'Luego llegó la mesera, y también te felicitó.',
   mar_g_mesera: 'Congratulations!',
   mar_bigote:
-    'La mesera, la familia de al lado... A mí solo me dijeron que tenía ' +
-    'buen bigote.',
+    'Y al final, esa misma familia me dijo a mí: "And you have a nice ' +
+    'mustache". Y yo: "Jajaja, thank you, I appreciate it".',
   mar_g_bigote: 'Nice mustache!',
+  mar_g_gracias: 'Thank you!',
   mar_viejitos:
     'Y justo enfrente, una pareja de viejitos comiendo junto al mar. Como ' +
     'en su aniversario.',
@@ -543,8 +562,10 @@ export const TEXTOS = {
   // Película 3, escena 14: Coronado
   mar_coronado:
     'Pasamos por un recuerdito y nos fuimos a Coronado. Nos cambiamos y nos ' +
-    'tiramos en la playa.',
-  mar_fin: 'Y ahí, acostados en la arena, se nos fue la tarde.',
+    'tiramos en las toallas, de espaldas al mar.',
+  mar_abrazo: 'Ahí nos abrazamos un poco.',
+  mar_dormidos: 'Nos dormimos tantito.',
+  mar_fin: 'Y platicamos de la vida, hasta que se nos fue la tarde.',
   mar_c7t: 'Continuará',
   mar_c7s: 'Siguiente película: Un café en Puebla',
 

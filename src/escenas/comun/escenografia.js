@@ -133,26 +133,26 @@ const brazoDeMadera = (x, asiento) => `${poste(
 fill="${MADERA_BANCA}" stroke="${O}" stroke-width="4"/>`;
 
 /**
- * Una banca de parque de madera, vista de frente. Devuelve dos partes:
- * `respaldo` va antes de `#gente` y `frente` después, para que la gente
- * quede sentada entre las dos. `asiento` es la y de arriba del asiento y
- * `suelo` donde se apoyan las patas.
+ * Una banca de parque de madera, vista de frente. Va antes de `#gente`:
+ * se sientan encima, con las piernas por delante. `asiento` es la y donde
+ * empieza el asiento, atrás, y `suelo` donde se apoyan las patas.
  */
 export const bancaDeParque = (x, asiento, ancho, suelo) => {
   const izquierda = x - ancho / 2;
   const derecha = x + ancho / 2;
-  const respaldo = `${poste(izquierda + 24, asiento - 290, asiento)}${poste(
-    derecha - 24,
-    asiento - 290,
-    asiento,
-  )}${tablas(izquierda, asiento - 270, ancho, 4, 20)}`;
   const orillas = [izquierda + 24, derecha - 24];
-  const frente = `${orillas
-    .map((xPata) => poste(xPata, asiento + 40, suelo))
-    .join('')}${tablas(izquierda - 10, asiento, ancho + 20, 2, 6)}${orillas
-    .map((xBrazo) => brazoDeMadera(xBrazo, asiento))
-    .join('')}`;
-  return { respaldo, frente };
+  const postes = orillas
+    .map((orilla) => poste(orilla, asiento - 250, asiento))
+    .join('');
+  const patas = orillas
+    .map((orilla) => poste(orilla, asiento + 60, suelo))
+    .join('');
+  const brazos = orillas
+    .map((orilla) => brazoDeMadera(orilla, asiento + 10))
+    .join('');
+  const respaldo = tablas(izquierda, asiento - 230, ancho, 4, 20);
+  const tablasDelAsiento = tablas(izquierda - 10, asiento, ancho + 20, 3, 0);
+  return `${postes}${respaldo}${patas}${tablasDelAsiento}${brazos}`;
 };
 
 /** Una ventana con marco; `vista` es lo que se ve del otro lado. */

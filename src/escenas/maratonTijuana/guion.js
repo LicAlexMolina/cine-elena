@@ -4,18 +4,27 @@ import { texto } from '../../textos.js';
 import { corazones } from '../comun/efectos.js';
 import { escribir } from '../comun/escenografia.js';
 import { colocarEnLaMano } from '../comun/enLaMano.js';
+import { irEnLaKicks, pararseEnLlegadas } from '../comun/llegadas.js';
 import { escribirChat } from '../comun/mensajes.js';
-import { FONDO_AEROPUERTO } from './fondoAeropuerto.js';
+import {
+  ROPA_ZUKE,
+  abrirLaPuerta,
+  prepararPasillo,
+  quedarseParalizado,
+  tocarLaPuerta,
+} from './arreglados.js';
 import { FONDO_AZOTEA } from './fondoAzotea.js';
+import { FONDO_CENTRO } from './fondoCentro.js';
 import { FONDO_CUARTO } from './fondoCuarto.js';
 import { FONDO_SUSHI } from './fondoSushi.js';
 import { FONDO_TACOS } from './fondoTacos.js';
 
-const PISO = 1540;
 const PISO_CAMA = 1640;
 const PISO_MESA = 1590;
 const X_ALEX_MESA = 360;
 const X_ELENA_MESA = 580;
+
+const ROPA_PASEO = { alex: 'Playera negra', elena: 'Blusa de día' };
 
 export const ROPA_TIJUANA = { alex: 'Casual', elena: 'Suéter azul' };
 
@@ -79,39 +88,17 @@ const claroQueSi = (foro) => {
   corazones(foro, [450, 620]);
 };
 
-const prepararAeropuerto = (foro) => {
-  foro.montar(FONDO_AEROPUERTO);
-  foro.poner('alex', 520, PISO, { ropa: ROPA_TIJUANA.alex, lado: 1 });
-  foro.poner('elena', 1190, PISO, {
-    ropa: ROPA_TIJUANA.elena,
-    accion: 'Caminar',
-  });
-  foro.personajes.alex.accion = 'Quietos';
-  foro.caminar(foro.personajes.elena, 760, PISO, {
-    velocidad: 200,
-    luego: 'Saludar',
-    alLlegar: () => foro.globos(['elena', 'mar_g_hola']),
-  });
-  foro.camara(700, 1600, 1500, true);
-  foro.ordenar();
-};
+const llegasATijuana = (foro) => pararseEnLlegadas(foro, ROPA_TIJUANA);
 
+const teRecojo = (foro) => foro.globos(['elena', 'mar_g_hola']);
+
+// Alex al volante y ella de copiloto, cada quien en su lugar.
 const nerviosos = (foro) => {
+  irEnLaKicks(foro, ROPA_TIJUANA);
   const { alex, elena } = foro.personajes;
-  foro.globos();
-  Object.assign(elena, {
-    destino: null,
-    x: 760,
-    piso: PISO,
-    lado: -1,
-    accion: 'Quietos',
-    gesto: { mira: -0.8, boca: 0.3, ceja: 0.9 },
-  });
-  Object.assign(alex, {
-    accion: 'Cruzar brazos',
-    gesto: { mira: 0.8, boca: 0.3, ceja: 0.9 },
-  });
-  foro.camara(640, 1560, 1100);
+  alex.gesto = { mira: 0, boca: 0.2, ceja: 0.9 };
+  elena.gesto = { mira: -0.6, boca: 0.1, ceja: 0.9 };
+  foro.camara(450, 1420, 1500, true);
 };
 
 const prepararTacos = (foro) => {
@@ -159,30 +146,39 @@ const rompimosElHielo = (foro) => {
   const { alex, elena } = foro.personajes;
   Object.assign(alex, { lado: 1, gesto: { mira: 0.8, boca: 0.8 } });
   elena.gesto = { mira: -0.8, boca: 0.8 };
-  corazones(foro, [450, 900], [300, 1050], [620, 1030]);
+  corazones(foro, [450, 840]);
   foro.camara(420, 1500, 1150);
 };
 
+// Pasan por el arco del reloj, en la Kicks.
+const porElCentro = (foro) => {
+  irEnLaKicks(foro, ROPA_PASEO, FONDO_CENTRO);
+  foro.ambiente('rodando pasandoElArco');
+  const { alex, elena } = foro.personajes;
+  alex.gesto = { mira: -0.6, boca: 0.8, ceja: 0.4 };
+  elena.gesto = { mira: 0.6, boca: 1, ceja: 0.7 };
+  foro.camara(450, 1580, 1900, true);
+};
+
 const prepararAzotea = (foro) => {
-  sentarEnLaMesa(foro, FONDO_AZOTEA, {
-    alex: 'Playera negra',
-    elena: 'Blusa de día',
-  });
+  sentarEnLaMesa(foro, FONDO_AZOTEA, ROPA_PASEO);
 };
 
 const pruebasLaCerveza = (foro) => {
   const { alex, elena } = foro.personajes;
   alex.gesto = { mira: 0.8, boca: 0.7, ceja: 0.7 };
-  Object.assign(elena, { accion: 'Brindar', gesto: { boca: 1 } });
+  // Con el brazo de afuera, para no taparle la cara a Alex.
+  Object.assign(elena, {
+    accion: 'Brindar',
+    lado: 1,
+    gesto: { mira: -0.8, boca: 1 },
+  });
   foro.globos(['alex', 'mar_g_cerveza'], ['elena', 'mar_g_rica']);
   foro.camara(470, 1450, 1100);
 };
 
 const prepararSushi = (foro) => {
-  sentarEnLaMesa(foro, FONDO_SUSHI, {
-    alex: 'Camisa azul',
-    elena: 'Vestido vino',
-  });
+  sentarEnLaMesa(foro, FONDO_SUSHI, ROPA_ZUKE);
   escribir(foro, 'letreroSushi', texto('mar_zuke_letrero'));
 };
 
@@ -214,8 +210,8 @@ export const maratonInvitacion = {
 
 export const maratonLlegada = {
   momentos: [
-    { carta: ['mar_c2t', 'mar_c2s'], hacer: prepararAeropuerto },
-    { texto: 'mar_aeropuerto', hacer: (foro) => foro.camara(700, 1600, 1400) },
+    { carta: ['mar_c2t', 'mar_c2s'], hacer: llegasATijuana },
+    { texto: 'mar_aeropuerto', hacer: teRecojo },
     { texto: 'mar_nervios', hacer: nerviosos },
     { texto: 'mar_tacos', hacer: prepararTacos },
     { texto: 'mar_tenedor', hacer: conTenedor },
@@ -227,9 +223,14 @@ export const maratonLlegada = {
 
 export const maratonPaseo = {
   momentos: [
-    { carta: ['mar_c3t', 'mar_c3s'], hacer: prepararAzotea },
-    { texto: 'mar_rooftop', hacer: (foro) => foro.camara(470, 1560, 1400) },
+    { carta: ['mar_c3t', 'mar_c3s'], hacer: porElCentro },
+    { texto: 'mar_centro', hacer: porElCentro },
+    { texto: 'mar_rooftop', hacer: prepararAzotea },
     { texto: 'mar_cerveza', hacer: pruebasLaCerveza },
+    { texto: 'mar_arreglo', hacer: prepararPasillo },
+    { texto: 'mar_lista', hacer: tocarLaPuerta },
+    { texto: 'mar_sueter', hacer: abrirLaPuerta },
+    { texto: 'mar_paralizado', hacer: quedarseParalizado },
     { texto: 'mar_zuke', hacer: prepararSushi },
     { texto: 'mar_pareja', hacer: comoPareja },
   ],

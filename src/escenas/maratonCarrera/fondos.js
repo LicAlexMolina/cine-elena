@@ -2,7 +2,6 @@
 // cartel, la carrera, la meta y el pastito. Todos pisan en y = 1540,
 // menos el café, donde la mesa les tapa las piernas (y = 1590).
 import { O } from '../../motor/dibujo.js';
-import { carroDeFrente } from '../comun/carroDeFrente.js';
 import {
   arbol,
   cielo,
@@ -11,6 +10,7 @@ import {
   piso,
   sol,
 } from '../comun/escenografia.js';
+import { kicksDeFrente } from '../comun/kicks.js';
 import { CARTEL, MEDALLA } from './objetos.js';
 
 const ARRIBA_MESA = 1235;
@@ -32,10 +32,9 @@ export const FONDO_GARITA = `${MADRUGADA}${CASETAS}${piso(
   '#8d8a99',
 )}<g id="gente"></g>`;
 
-export const FONDO_GARITA_CARRO = carroDeFrente(
+export const FONDO_GARITA_CARRO = kicksDeFrente(
   `${MADRUGADA}${CASETAS}<rect x="-2000" y="940" width="5000" height="900"
 fill="#8d8a99"/>`,
-  { color: '#e9e6ef', linea: '#b9b6c3' },
 );
 
 // El café: la mesa tapa las piernas y el cartel está sobre la mesa.

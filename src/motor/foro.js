@@ -206,6 +206,7 @@ export class Foro {
       Math.min(0.08, personaje.pendiente),
     );
     personaje.pendiente = 0;
+    personaje.alDibujar?.(); // por si trae algo que se mueve con él
     personaje.dibujado = true;
   }
 }

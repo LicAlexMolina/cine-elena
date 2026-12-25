@@ -9,6 +9,9 @@ const SONIDOS = {
   carro_baches: 'bache',
   boda_terraceria: 'bache',
 
+  // La puerta del cuarto
+  mar_lista: 'tocarPuerta',
+
   // Los mensajes
   grad_instagram: 'mensaje',
   boda_chat: 'mensaje',
@@ -33,11 +36,12 @@ const SONIDOS = {
   boda_beso: 'brillo',
   boda_abrazo: 'brillo',
   mar_hielo: 'brillo',
+  mar_paralizado: 'brillo',
   mar_pareja: 'brillo',
   mar_beso: 'brillo',
   mar_banca: 'brillo',
   mar_viejitos: 'brillo',
-  mar_fin: 'brillo',
+  mar_abrazo: 'brillo',
   pue_depa: 'brillo',
   pue_amor: 'brillo',
   jul_si: 'brillo',

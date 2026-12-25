@@ -136,11 +136,18 @@ const nosDaShots = (foro) => {
 };
 
 const bailamos = (foro) => {
-  const { alex, elena, emiliano } = foro.personajes;
+  const { alex, elena, emiliano, invitada1 } = foro.personajes;
   foro.globos();
   emiliano.oculto = true;
+  invitada1.x = 1010; // para que el brazo de Alex no le tape la cara
   Object.assign(elena, { x: 480, accion: 'Bailar', lado: 1, gesto: null });
-  Object.assign(alex, { x: 680, accion: 'Bailar', lado: -1, gesto: null });
+  // Alex levanta el brazo de afuera, para no taparle la cara a Elena.
+  Object.assign(alex, {
+    x: 680,
+    accion: 'Brindar',
+    lado: 1,
+    gesto: { mira: -0.8, boca: 0.8 },
+  });
   foro.ordenar();
   foro.camara(580, 1560, 1150);
 };
@@ -149,6 +156,7 @@ const vamosAPlaticar = (foro) => {
   const { alex, elena } = foro.personajes;
   Object.assign(alex, {
     accion: 'Quietos',
+    lado: -1,
     gesto: { mira: -0.8, boca: 0.7, ceja: 0.6 },
   });
   Object.assign(elena, { accion: 'De la mano', gesto: { mira: 0.8 } });

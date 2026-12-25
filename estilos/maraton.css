@@ -18,3 +18,54 @@
     transform: translateX(40px);
   }
 }
+/* Acostada no lleva la sombra que se dibuja bajo los pies. */
+#acostada > g > ellipse {
+  display: none;
+}
+/* El arco del reloj se aleja: el carro acaba de pasar por debajo. */
+.pasandoElArco #arcoReloj {
+  transform-origin: 450px 860px;
+  animation: alejarArco 7s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+@keyframes alejarArco {
+  from {
+    transform: scale(2.6);
+  }
+  to {
+    transform: scale(0.92);
+  }
+}
+/* La puerta gira sobre su bisagra derecha, hacia adentro. */
+#hojaDeLaPuerta {
+  transform-box: fill-box;
+  transform-origin: 100% 50%;
+  transition: transform 0.9s ease-in-out;
+}
+.puertaAbierta #hojaDeLaPuerta {
+  transform: scaleX(0.14) skewY(-8deg);
+}
+/* En Coronado, los pies se mecen en el aire. Dormidos, bajan a la toalla. */
+.patadita {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  transition: transform 1s ease-in-out;
+  animation: mecerPie 2.6s ease-in-out infinite alternate;
+}
+@keyframes mecerPie {
+  from {
+    transform: rotate(-9deg);
+  }
+  to {
+    transform: rotate(11deg);
+  }
+}
+.dormidos .patadita {
+  animation: none;
+  transform: rotate(-36deg) scaleY(0.62);
+}
+#dormidos {
+  display: none;
+}
+.dormidos #dormidos {
+  display: inline;
+}

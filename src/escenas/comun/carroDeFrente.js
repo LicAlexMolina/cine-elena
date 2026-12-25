@@ -15,7 +15,7 @@ fill="#1d1b22"/><rect x="730" y="1440" width="110" height="80" rx="18"
 fill="#1d1b22"/>`;
 
 /** El volante va del lado de quien maneja: x = 640 es el lado derecho. */
-const volante = (x) => `<ellipse cx="${x}" cy="1050" rx="82" ry="26"
+const volanteSencillo = (x) => `<ellipse cx="${x}" cy="1050" rx="82" ry="26"
 fill="none" stroke="#1d1b22" stroke-width="14"/>`;
 
 const carroceria = (color, linea) => `<path d="M120 700Q130 640 200 635H700
@@ -27,7 +27,7 @@ fill-rule="evenodd" stroke="${O}" stroke-width="5"/>
 stroke-width="4"/><ellipse cx="855" cy="1000" rx="38" ry="26"
 fill="${color}" stroke="${O}" stroke-width="4"/>`;
 
-const frente = (linea, faros) => `<ellipse cx="140" cy="1230" rx="75"
+const frenteSencillo = (linea, faros) => `<ellipse cx="140" cy="1230" rx="75"
 ry="38" fill="${faros}" stroke="${O}" stroke-width="4"/><ellipse cx="760"
 cy="1230" rx="75" ry="38" fill="${faros}" stroke="${O}" stroke-width="4"/>
 <rect x="300" y="1200" width="300" height="80" rx="20" fill="#3a3d48"/>
@@ -45,7 +45,8 @@ const VIDRIO = `<path d="${PARABRISAS}" fill="#cfeeff" opacity=".16"/>
 
 /**
  * Arma el fondo completo: paisaje, cabina, gente y carro.
- * `opciones`: color, linea (el tono más oscuro), faros y xVolante.
+ * `opciones`: color, linea (el tono más oscuro), faros, xVolante y frente
+ * (los faros y la parrilla) y volante, si el carro lleva los suyos.
  */
 export const carroDeFrente = (paisaje, opciones = {}) => {
   const {
@@ -53,8 +54,10 @@ export const carroDeFrente = (paisaje, opciones = {}) => {
     linea = '#7d8698',
     faros = '#fff6d0',
     xVolante = 640,
+    frente = frenteSencillo(linea, faros),
+    volante = volanteSencillo(xVolante),
   } = opciones;
   return `<g id="calle">${paisaje}</g>${CABINA}<g id="gente"></g>
-<g id="carro">${LLANTAS}${volante(xVolante)}${carroceria(color, linea)}
-${frente(linea, faros)}${VIDRIO}</g>`;
+<g id="carro">${LLANTAS}${volante}${carroceria(color, linea)}
+${frente}${VIDRIO}</g>`;
 };

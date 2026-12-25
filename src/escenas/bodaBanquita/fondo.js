@@ -16,9 +16,9 @@ const CARPA_DE_LADO = `<path d="M900 1150V780L1250 620 1700 780V1150Z"
 fill="#fbf8f2" stroke="${O}" stroke-width="5"/><rect x="980" y="900"
 width="200" height="250" fill="#ffe9a3" stroke="${O}" stroke-width="4"/>`;
 
-// La banca de parque: el respaldo detrás de ellos y el asiento delante, a
-// la altura de su cadera. Los pies tocan el pasto en y = 1640.
-const BANCA = bancaDeParque(480, 1350, 560, 1645);
+// La banca va detrás de ellos: se sientan encima. Los pies tocan el pasto
+// en y = 1640.
+const BANCA = bancaDeParque(480, 1395, 560, 1645);
 
 // Twinkie: un gatito negro dentro de una nube de recuerdo.
 const TWINKIE = `<g id="twinkie"><ellipse cx="700" cy="560" rx="200"
@@ -36,5 +36,5 @@ stroke-linecap="round"/></g>`;
 export const FONDO = `${cielo('cieloPatio', '#0f1433', '#2b2d5c', 1150)}
 ${estrellas(24, -200, 700)}${luna(-100, 200)}${piso(1150, '#3f6b3a')}
 ${arbol(-300, 1160, 0.9, '#2f5a3a')}${CARPA_DE_LADO}
-${foquitos(800, 1800, 640, 30)}${BANCA.respaldo}<g id="gente"></g>
-${BANCA.frente}${TWINKIE}`;
+${foquitos(800, 1800, 640, 30)}${BANCA}<g id="gente"></g>
+${TWINKIE}`;
