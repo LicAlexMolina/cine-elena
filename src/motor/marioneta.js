@@ -1,9 +1,10 @@
 // Una marioneta: calcula la pose de un personaje y lo dibuja.
 import { PERSONAJES } from '../personajes/registro.js';
 import { ACCIONES, quieto } from './acciones.js';
-import { brazo, calzonDeBano, pierna, torso } from './cuerpo.js';
+import { brazo, pierna, torso } from './cuerpo.js';
 import { L, O, forma, trazo } from './dibujo.js';
 import { encogerMuslo, faldaSentada, piernaSentada } from './sentado.js';
+import { enTrajeDeBano } from './trajeDeBano.js';
 import { vestidoPegado } from './vestidoPegado.js';
 
 const imagen = (p) =>
@@ -119,7 +120,7 @@ ${trazo(
   k.ancho ? 66 : 42,
   k.piel,
 )}
-${r.pegado ? vestidoPegado(k, r) : torso(k, conFaldaSentada ? { ...r, falda: null } : r)}${r.banador ? calzonDeBano(k, r.banador) : ''}${conFaldaSentada ? faldaSentada(k, r, kp.pierna[0]) : ''}
+${r.pegado ? vestidoPegado(k, r) : torso(k, conFaldaSentada ? { ...r, falda: null } : r)}${r.sinTela ? enTrajeDeBano(k, r) : ''}${conFaldaSentada ? faldaSentada(k, r, kp.pierna[0]) : ''}
 ${r.cuello ? forma('M-25 -34Q0 -24 25 -34L28 4Q0 26 -28 4Z', r.cuello) + L('M-13 -24V8M0 -22V11M13 -24V8', '#1a2444', 2.4) : `<path d="M${k.ancho ? -33 : -21} -12Q0 ${k.ancho ? 14 : 8} ${k.ancho ? 33 : 21} -12V-50H${k.ancho ? -33 : -21}Z" fill="${k.piel}"/>`}${r.cuello ? '' : `<path d="M${k.ancho ? -32 : -20} -46H${k.ancho ? 32 : 20}V-22Q0 ${k.ancho ? 2 : -6} ${k.ancho ? -32 : -20} -22Z" fill="${k.sombra}" opacity=".75"/>`}
 ${q === 'katia' ? L('M-22 -10Q-10 30 0 34 10 30 22 -10', '#e0b04a', 2.4) + `<circle cy="37" r="4.500" fill="#efbd4e" stroke="${O}" stroke-width="1.500"/>` : ''}${brazo(q, k, r, [-k.hombro + 9, 25], p.bi, p.ci, 1, this.apunta < 0)}${this.brazoEncima ? '' : brazoDerecho}
 <g transform="${cab}">${c.img.map(imagen).join('')}${quien.coronilla || ''}${c.mechon.map((m, i) => `<g transform="rotate(${this.pelo + Math.sin(t * 1.7 + i) * 1.4} ${m[0]} ${m[1]})">${quien.mechones[i]}</g>`).join('')}${quien.cara(g, k)}</g></g>`;

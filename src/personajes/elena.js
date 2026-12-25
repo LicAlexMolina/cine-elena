@@ -149,13 +149,16 @@ export const elena = {
       piernas: null,
       zapato: '#1b1a1c',
     },
+    // De dos piezas: el torso va del color de la piel.
     'Traje de baño naranja': {
-      top: '#f58a2c',
+      top: '#fdb07b',
       manga: null,
       largo: 0,
       piernas: null,
       banador: '#f58a2c',
       descalzo: 1,
+      sinTela: 1,
+      escote: 2,
     },
     'Vestido verde': {
       top: '#2f7a55',

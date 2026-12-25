@@ -142,6 +142,7 @@ export const alex = {
       piernas: '#2f6fc4',
       corto: 1,
       descalzo: 1,
+      sinTela: 1,
     },
     'Camisa y jeans negros': {
       top: '#24345a',
