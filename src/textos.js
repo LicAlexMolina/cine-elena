@@ -474,7 +474,10 @@ export const TEXTOS = {
     'Tú, muy tranquilita.',
   mar_g_estres: '¿Dónde hay lugar?',
   mar_g_tranquila: 'Tranquilo',
-  mar_dejo: 'Por fin llegamos. Yo me fui a la salida y tú te quedaste sola.',
+  mar_estacionamiento: 'PAID PARKING',
+  mar_dejo:
+    'Nos estacionamos en uno grande, de paga, y nos bajamos los dos. Ya en ' +
+    'el lugar te dejé sola, porque me fui a donde iba a arrancar.',
 
   // Película 3, escena 8: el cartel
   mar_cafe:

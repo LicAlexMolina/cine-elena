@@ -1,9 +1,10 @@
 // Película 3, escena 7: la garita. Llegan juntos a la fila, ella cruza
-// caminando, él por la Sentri, la recoge del otro lado y busca lugar.
+// caminando, él por la Sentri, la recoge del otro lado, busca lugar y se bajan.
 import { texto } from '../../textos.js';
 import { escribir } from '../comun/escenografia.js';
 import {
   FONDO_CRUCE_A_PIE,
+  FONDO_ESTACIONAMIENTO,
   FONDO_FILA,
   FONDO_OTRO_LADO,
   FONDO_SENTRI,
@@ -89,6 +90,28 @@ const noHayLugar = (foro) => {
   foro.ordenar();
 };
 
+const nosBajamos = (foro) => {
+  foro.montar(FONDO_ESTACIONAMIENTO);
+  foro.ambiente('');
+  escribir(foro, 'letreroEstacionamiento', texto('mar_estacionamiento'));
+  // Cada quien junto a la puerta por la que se bajó.
+  foro.poner('elena', 160, PISO, {
+    ropa: ROPA.elena,
+    lado: 1,
+    accion: 'Quietos',
+    gesto: { mira: 0.8, boca: 0.6 },
+  });
+  foro.poner('alex', 740, PISO, {
+    ropa: ROPA.alex,
+    lado: -1,
+    accion: 'Quietos',
+    gesto: { mira: -0.8, boca: 0.6 },
+  });
+  foro.globos();
+  foro.camara(450, 1620, 1550, true);
+  foro.ordenar();
+};
+
 export const MOMENTOS_DE_LA_GARITA = [
   { carta: ['mar_c4t', 'mar_c4s'], hacer: llegarALaFila },
   { texto: 'mar_garita' },
@@ -96,4 +119,5 @@ export const MOMENTOS_DE_LA_GARITA = [
   { texto: 'mar_sentri', hacer: cruzoPorLaSentri },
   { texto: 'mar_recojo', hacer: teRecojo },
   { texto: 'mar_lugar', hacer: noHayLugar },
+  { texto: 'mar_dejo', hacer: nosBajamos },
 ];

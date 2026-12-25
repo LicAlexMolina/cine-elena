@@ -33,12 +33,6 @@ const escribirCartel = (foro, prefijo) => {
   escribir(foro, `${prefijo}2`, texto('mar_cartel2'));
 };
 
-const teQuedasSola = (foro) => {
-  foro.globos();
-  foro.personajes.elena.oculto = true;
-  foro.ordenar();
-};
-
 const prepararCafe = (foro) => {
   foro.montar(FONDO_CAFE);
   escribirCartel(foro, 'cartel');
@@ -168,7 +162,6 @@ const tePrestoLaMedalla = (foro) => {
 export const maratonCarrera = {
   momentos: [
     ...MOMENTOS_DE_LA_GARITA,
-    { texto: 'mar_dejo', hacer: teQuedasSola },
     { texto: 'mar_cafe', hacer: prepararCafe },
     { texto: 'mar_cacahuates', hacer: verElCartel },
     { carta: ['mar_c5t', 'mar_c5s'], hacer: prepararCarrera },

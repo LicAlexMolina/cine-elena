@@ -3,7 +3,7 @@
 // Kicks, lo de atrás se asoma arriba de su techo (y = 635).
 import { O } from '../../motor/dibujo.js';
 import { cielo, letrero, piso } from '../comun/escenografia.js';
-import { kicksDeFrente } from '../comun/kicks.js';
+import { KICKS_ESTACIONADA, kicksDeFrente } from '../comun/kicks.js';
 
 const MADRUGADA = cielo('cieloMadrugada', '#2b2d5c', '#f2a08a', 1100);
 const AMANECER = cielo('cieloAmanecer', '#7d9fd6', '#ffd9b0', 700);
@@ -125,3 +125,29 @@ export const FONDO_SIN_LUGAR = kicksDeFrente(
     ESTACIONADOS,
   )}`,
 );
+
+// El estacionamiento de paga: dos filas de carros y la Kicks al frente.
+const CARROS_ESTACIONADOS = [
+  [-60, 860, 0.6, '#4f79b0'],
+  [170, 860, 0.6, '#e8b84a'],
+  [400, 860, 0.6, '#c4506f'],
+  [630, 860, 0.6, '#6b8f71'],
+  [860, 860, 0.6, '#8d8fa8'],
+];
+
+const CAJONES = `<path d="M-90 1370L-20 1000M160 1370L190 1000M740 1370L710
+1000M990 1370L920 1000" stroke="#fff" stroke-width="12"/>`;
+
+export const FONDO_ESTACIONAMIENTO = `${AMANECER}<g
+transform="translate(0 280)">${CASAS.map(dibujarCasa).join('')}</g>${piso(
+  700,
+  '#77747f',
+)}${dibujarCarros(CARROS_ESTACIONADOS)}${CAJONES}${letrero(
+  'letreroEstacionamiento',
+  450,
+  400,
+  560,
+  '#1f5fa8',
+  '#ffffff',
+)}<g transform="translate(180 448) scale(0.6)">${KICKS_ESTACIONADA}</g><g
+id="gente"></g>`;

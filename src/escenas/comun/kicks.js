@@ -45,15 +45,21 @@ stroke-linecap="round"/></g>`,
   .join('');
 
 // Gris con orilla: así se distingue sobre cualquier playera.
-const VOLANTE = `<ellipse cx="630" cy="1035" rx="84" ry="62" fill="none"
+const ARO = `<ellipse cx="630" cy="1035" rx="84" ry="62" fill="none"
 stroke="${O}" stroke-width="20"/><ellipse cx="630" cy="1035" rx="84" ry="62"
-fill="none" stroke="#7d8698" stroke-width="12"/>${MANOS}`;
+fill="none" stroke="#7d8698" stroke-width="12"/>`;
 
 const KICKS_BLANCA = {
   color: '#f6f5f9',
   linea: '#c9c7d2',
   frente: `${RIELES}${FAROS}${PARRILLA}${DEFENSA}`,
-  volante: VOLANTE,
+  volante: `${ARO}${MANOS}`,
 };
 
 export const kicksDeFrente = (paisaje) => carroDeFrente(paisaje, KICKS_BLANCA);
+
+// Vacía: sin manos y sin el lugar de la gente, que va en el fondo.
+export const KICKS_ESTACIONADA = carroDeFrente('', {
+  ...KICKS_BLANCA,
+  volante: ARO,
+}).replace('<g id="gente"></g>', '');
