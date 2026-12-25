@@ -19,6 +19,8 @@ const PISO = 1540;
 const PISO_MESA = 1590;
 const PISO_CARRO = 1440;
 
+// Corrió con lentes de contacto. Antes y después trae sus lentes.
+const ROPA_CORRIENDO = 'Corredor de contacto';
 const ROPA_CARRERA = { alex: 'Corredor negro', elena: 'Pants azul' };
 
 // [clave, x, piso, escala]: los corredores que pasan junto a Alex.
@@ -98,7 +100,7 @@ const prepararCarrera = (foro) => {
     foro.personajes[clave].accion = 'Correr';
   }
   foro.poner('alex', 300, PISO, {
-    ropa: ROPA_CARRERA.alex,
+    ropa: ROPA_CORRIENDO,
     accion: 'Correr',
     lado: 1,
   });
@@ -149,7 +151,7 @@ const prepararMeta = (foro) => {
   foro.montar(FONDO_META);
   escribir(foro, 'letreroMeta', texto('mar_meta_letrero'));
   foro.poner('alex', 340, PISO, {
-    ropa: ROPA_CARRERA.alex,
+    ropa: ROPA_CORRIENDO,
     lado: 1,
     accion: 'Brincar',
   });

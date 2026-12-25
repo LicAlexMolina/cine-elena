@@ -1,6 +1,8 @@
 import { ojo, oreja } from '../motor/cara.js';
 import { L, O } from '../motor/dibujo.js';
 
+const LENTES = `<g fill="#dff0ff" fill-opacity=".16" stroke="#17161a" stroke-width="4.200"><rect x="-44" y="-15" width="38" height="35" rx="17"/><rect x="6" y="-15" width="38" height="35" rx="17"/></g>${L('M-6 -3Q0 -8 6 -3M-44 -5L-53 -8M44 -5L51 -8', '#17161a', 4.2)}`;
+
 const cara = (
   g,
   k,
@@ -10,7 +12,7 @@ const cara = (
 <g transform="translate(198 116)"><g fill="#f4796b" opacity=".34"><ellipse cx="-35" cy="25" rx="11" ry="7"/><ellipse cx="34" cy="25" rx="11" ry="7"/></g>
 ${ojo(-24.5, g, k, 0)}${ojo(24.5, g, k, 0)}
 <g transform="translate(0 ${-g.ceja * 7})" fill="#33201a"><path d="M-8 -23C-19 -29 -33 -28 -43 -16 -33 -21.500 -20 -22 -8 -17Z"/><path d="M8 -23C19 -29 33 -28 42 -16 33 -21.500 20 -22 8 -17Z"/></g>
-<g fill="#dff0ff" fill-opacity=".16" stroke="#17161a" stroke-width="4.200"><rect x="-44" y="-15" width="38" height="35" rx="17"/><rect x="6" y="-15" width="38" height="35" rx="17"/></g>${L('M-6 -3Q0 -8 6 -3M-44 -5L-53 -8M44 -5L51 -8', '#17161a', 4.2)}
+${LENTES}
 ${L('M-9 24Q-7 30 0 28.500Q7 30 9 24', '#c4714a', 2.8)}
 <path d="M-18 46Q0 50 18 46Q${14} ${57 + g.boca * 9} 0 ${58 + g.boca * 12}Q-14 ${57 + g.boca * 9} -18 46Z" fill="#8c2f3a" stroke="#cf6f64" stroke-width="3" stroke-linejoin="round"/><path d="M-16 46Q0 50 16 46L13 52Q0 55 -13 52Z" fill="#fff"/>
 <path d="M0 34C-8 29 -22 32 -34 44 -36 48 -31 50 -25 49 -15 48 -8 45 0 43.500 8 45 15 48 25 49 31 50 36 48 34 44 22 32 8 29 0 34Z" fill="#33201a"/></g>`;
@@ -20,8 +22,10 @@ ${L('M-9 24Q-7 30 0 28.500Q7 30 9 24', '#c4714a', 2.8)}
 // de la cara.
 const INICIO_DEL_BIGOTE = '<path d="M0 34C-8 29';
 
+// Con `sinLentes: 1` trae de contacto, como cuando corrió el medio maratón.
 const caraSegunLaRopa = (g, k) => {
-  const dibujo = cara(g, k);
+  let dibujo = cara(g, k);
+  if (g.ropa.sinLentes) dibujo = dibujo.replace(LENTES, '');
   if (!g.ropa.rasurado) return dibujo;
   const inicio = dibujo.lastIndexOf(INICIO_DEL_BIGOTE);
   const fin = dibujo.indexOf('/>', inicio) + 2;
@@ -117,6 +121,16 @@ export const alex = {
       corto: 1,
       zapato: '#1b1a1c',
       numero: '21K',
+    },
+    'Corredor de contacto': {
+      top: '#1b1a1c',
+      manga: null,
+      largo: 0,
+      piernas: '#1b1a1c',
+      corto: 1,
+      zapato: '#1b1a1c',
+      numero: '21K',
+      sinLentes: 1,
     },
     'Camisa remangada': {
       top: '#4f7fc4',
