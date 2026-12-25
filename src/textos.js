@@ -22,8 +22,8 @@ export const TEXTOS = {
   p1_c1t: 'Halloween',
   p1_c1s: 'La primera vez que te vi',
   p1_fila:
-    'Era mi primera visita a Katia en Puebla, y me sacó al antro: Mallet. ' +
-    'Afuera estaba todo el mundo.',
+    'Fui por primera vez a Puebla a visitar a Katia, y me llevó a un antro: ' +
+    'Mallet. Afuera había muchísima gente.',
   p1_manos:
     'Todos viendo al cadenero con la mano arriba. Nosotros también: ' +
     '"¡tenemos reserva!". Ni nos pelaban.',
