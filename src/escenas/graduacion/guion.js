@@ -1,10 +1,9 @@
 // Película 1, escena 7: la graduación de Katia en la Anáhuac. Elena ve a
 // Alex en la pantalla gigante, lo saluda muy tímida y su tío le echa
-// carrilla. Cierra con la fiesta.
+// carrilla. Lo de después se cuenta en puro texto.
 import { texto } from '../../textos.js';
 import { corazones } from '../comun/efectos.js';
 import '../pasarela/invitados.js';
-import { platicarEnLaFiesta } from './fiesta.js';
 import { FONDO } from './fondo.js';
 import { ponerEnPantalla, vaciarPantalla } from './pantalla.js';
 import './tio.js';
@@ -24,7 +23,6 @@ const X_KATIA = 1310;
 
 const ROPA_ALEX = 'Saco gris';
 const ROPA_ELENA = 'Suéter gris';
-const ROPA_KATIA = 'Vestido de gala';
 
 // [clave, x]: el público sentado, todos viendo hacia el escenario.
 const PUBLICO = [
@@ -59,7 +57,7 @@ const preparar = (foro) => {
     gesto: VIENDO_EL_ESCENARIO,
   });
   foro.poner('katia', 1530, PISO_ESCENARIO, {
-    ropa: ROPA_KATIA,
+    ropa: 'Vestido de gala',
     z: ESCALA_ESCENARIO,
   });
   foro.camara(950, 1640, 1750, true);
@@ -149,13 +147,6 @@ const elTioEchaCarrilla = (foro, globo) => {
   foro.camara(610, 1500, 1000);
 };
 
-const vamosALaFiesta = (foro) =>
-  platicarEnLaFiesta(foro, {
-    alex: ROPA_ALEX,
-    elena: ROPA_ELENA,
-    katia: ROPA_KATIA,
-  });
-
 export const graduacion = {
   momentos: [
     { carta: ['grad_c1t', 'grad_c1s'], hacer: preparar },
@@ -177,7 +168,7 @@ export const graduacion = {
       texto: 'grad_mirate',
       hacer: (foro) => elTioEchaCarrilla(foro, ['tio', 'grad_g_mirate']),
     },
-    { texto: 'grad_fiesta', hacer: vamosALaFiesta },
+    { carta: ['grad_despues_t', 'grad_despues_s'] },
     { carta: ['grad_c2t', 'grad_c2s'] },
   ],
 };

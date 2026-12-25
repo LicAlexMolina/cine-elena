@@ -182,9 +182,10 @@ export const TEXTOS = {
   grad_g_amiga: 'Amiga de Katia',
   grad_mirate: 'Y él: "Míralo al vato".',
   grad_g_mirate: '¡Míralo al vato!',
-  grad_fiesta:
-    'Después de la graduación fue la fiesta. Ahí platicamos un poco y ' +
-    'quedamos en salir al otro día.',
+  grad_despues_t: 'Y después...',
+  grad_despues_s:
+    'De ahí fue la fiesta. Platicamos un poco y dijimos de salir otro día, ' +
+    'todos.',
   grad_c2t: 'Continuará',
   grad_c2s: 'Siguiente película: Boda',
 
