@@ -562,7 +562,7 @@ export const TEXTOS = {
   // Película 3, escena 14: Coronado
   mar_coronado:
     'Pasamos por un recuerdito y nos fuimos a Coronado. Nos cambiamos y nos ' +
-    'tiramos en las toallas, de espaldas al mar.',
+    'tiramos boca arriba en las toallas, viendo al cielo.',
   mar_abrazo: 'Ahí nos abrazamos un poco.',
   mar_dormidos: 'Nos dormimos tantito.',
   mar_fin: 'Y platicamos de la vida, hasta que se nos fue la tarde.',

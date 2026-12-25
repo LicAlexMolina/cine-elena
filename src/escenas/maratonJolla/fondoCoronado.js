@@ -1,108 +1,65 @@
-// Película 3, escena 14: la playa de Coronado al atardecer. El mar queda
-// atrás de ellos. Los dos están boca abajo en sus toallas: de los hombros
-// para acá es la marioneta de siempre, y lo que queda atrás (espalda y
-// piernas, en perspectiva) se dibuja aquí.
-import { L, O, forma, trazo, volumen } from '../../motor/dibujo.js';
-import { cielo, sol } from '../comun/escenografia.js';
+// Película 3, escena 14: la playa de Coronado vista desde arriba. Están
+// boca arriba en sus toallas, con la cabeza del lado del mar y los pies
+// hacia acá. No hay horizonte a propósito: con cielo parecerían de pie.
+import { L, O, forma } from '../../motor/dibujo.js';
 
-// Dónde quedan los hombros de cada quien y hasta dónde llega la toalla.
-export const HOMBROS = { alex: 345, elena: 555, y: 1415 };
-const ORILLA_ARENA = 1130;
+// Dónde queda el cuello de cada quien.
+export const CUELLOS = { alex: 325, elena: 575, y: 985 };
 
-const MAR = `<rect x="-2000" y="900" width="5000" height="300"
-fill="#2f8fc0"/><path d="M400 912H500M365 950H535M395 990H505M350 1035H550"
-stroke="#ffd9a0" stroke-width="8" stroke-linecap="round"/><g
-class="olas"><path d="M-2000 930H3000M-2000 975H3000M-2000 1030H3000"
-stroke="#bfe8f7" stroke-width="5" stroke-dasharray="60 110"/></g>`;
+const MAR = `<rect x="-2000" y="-1000" width="5000" height="1660"
+fill="#2f8fc0"/><path d="M-2000 560Q-700 600 100 555T1300 575T3000
+560V760H-2000Z" fill="#5fb8d6"/><g class="olas"><path d="M-2000 330H3000
+M-2000 420H3000M-2000 505H3000" stroke="#bfe8f7" stroke-width="7"
+stroke-dasharray="70 130" stroke-linecap="round"/></g>`;
 
-const ARENA = `<path d="M-2000 1085Q-700 1055 100 1088T1300 1080T3000
-1090V2400H-2000Z" fill="#fff"/><path d="M-2000 1108Q-700 1078 100 1110T1300
-1102T3000 1112V2400H-2000Z" fill="#d9bd85"/><path d="M-2000 ${ORILLA_ARENA}Q
--700 1104 100 1136T1300 1128T3000 1138V2400H-2000Z" fill="#f2d9a6"/><path
-d="M90 1250h16M700 1190h14M430 1170h12M150 1620h18M560 1640h16M800 1590h14
-M420 1230h12M40 1420h14M860 1400h14" stroke="#d9bd85" stroke-width="7"
-stroke-linecap="round"/>`;
+const ARENA = `<path d="M-2000 640Q-700 690 100 636T1300 660T3000
+640V2600H-2000Z" fill="#fff"/><path d="M-2000 664Q-700 714 100 660T1300
+684T3000 664V2600H-2000Z" fill="#dcc08a"/><path d="M-2000 700Q-700 750 100
+696T1300 720T3000 700V2600H-2000Z" fill="#f2d9a6"/><path d="M150 760h16
+M446 742h14M730 770h16M446 900h12M170 960h12M725 1010h14M452 1330h12M160
+1240h14M740 1180h12M330 1640h16M600 1650h14M448 1590h12" stroke="#d9bd85"
+stroke-width="8" stroke-linecap="round"/>`;
 
-/** Una toalla que se va hacia el fondo, para el lado izquierdo. */
-const toalla = (color, raya) => `${forma(
-  'M-140 195H129L-62 -145H-232Z',
-  color,
-  4,
-)}<path d="M-146 167H111M-153 142H98M-222 -112H-44M-226 -128H-53"
-stroke="${raya}" stroke-width="9"/><path d="M-122 198v12M-92 198v12M-62
-198v12M-32 198v12M-2 198v12M28 198v12M58 198v12M88 198v12" stroke="${O}"
-stroke-width="4" stroke-linecap="round"/>`;
+const FLECOS = [-96, -64, -32, 0, 32, 64, 96];
 
-/** La planta de un pie, visto desde los dedos hacia arriba. */
-const pie = (piel) =>
-  `${forma(
-    'M-15 6C-18 -14 -15 -34 0 -36C15 -34 18 -14 15 6Q0 14 -15 6Z',
-    piel,
-    3,
-  )}${L('M-7 -28V-22M0 -30V-24M7 -28V-22', O, 2)}`;
-
-/** De la rodilla para arriba: el pie en el aire, que se mece. */
-const espinilla = ([x, y], giro, piel, retraso) => `<g transform="translate(
-${x} ${y}) rotate(${giro})"><g class="patadita"
-style="animation-delay:${retraso}s">${trazo(
-  [
-    [0, 0],
-    [0, -92],
-  ],
-  25,
-  piel,
-)}${volumen(
-  [
-    [0, 0],
-    [0, -92],
-  ],
-  25,
-)}<g transform="translate(0 -98)">${pie(piel)}</g></g></g>`;
-
-/** Espalda, cadera y piernas hacia el fondo, para el lado izquierdo. */
-const cuerpoHaciaAtras = ({ piel, traje, espalda }) => {
-  const muslo = [
-    [-112, -42],
-    [-166, -76],
-  ];
-  const otroMuslo = [
-    [-84, -66],
-    [-130, -104],
-  ];
-  return `<path d="M-60 62L-190 -46L-150 -60L20 40Z" fill="#8a5a2a"
-opacity=".28"/>${espinilla(otroMuslo[1], 6, piel, 0.6)}${trazo(
-    otroMuslo,
-    37,
-    piel,
-  )}${trazo(muslo, 40, piel)}${volumen(muslo, 40)}${espinilla(
-    muslo[1],
-    -8,
-    piel,
-    0,
-  )}${forma(
-    'M0 -20L-56 44Q-96 12 -128 -18Q-136 -40 -118 -62Q-98 -88 -72 -88Q-30 -62 0 -20Z',
-    espalda,
-  )}${forma(
-    'M-88 18Q-116 0 -136 -22Q-146 -44 -124 -68Q-100 -94 -74 -92L-54 -76Q-92 -40 -88 18Z',
-    traje,
-  )}`;
+/** Una toalla, un poco más ancha abajo porque queda más cerca. */
+const toalla = (x, giro, color, raya) => {
+  const deArriba = FLECOS.map((dx) => `M${dx} 768v-14`).join('');
+  const deAbajo = FLECOS.map((dx) => `M${dx * 1.12} 1572v14`).join('');
+  return `<g transform="rotate(${giro} ${x} 1170) translate(${x} 0)"><path
+d="M-104 782H124L136 1586H-112Z" fill="#8a5a2a" opacity=".25"/>${L(
+    deArriba + deAbajo,
+    O,
+    4,
+  )}${forma('M-110 768H110L124 1572H-124Z', color, 4)}<path d="M-110 800H110
+M-110 822H110M-123 1518H123M-123 1540H123" stroke="${raya}"
+stroke-width="10"/><path d="M-78 800H78Q92 800 92 816V876Q92 892 78 892H-78
+Q-92 892 -92 876V816Q-92 800 -78 800Z" fill="#fffaf0" stroke="${O}"
+stroke-width="4"/></g>`;
 };
 
-const ALEX = { piel: '#fdb27c', espalda: '#fdb27c', traje: '#2f6fc4' };
-const ELENA = { piel: '#fdb07b', espalda: '#f58a2c', traje: '#f58a2c' };
+/** La sombra que deja en la toalla un cuerpo acostado. */
+const sombra = (x) => `<g opacity=".2" stroke="#8a5a2a" fill="#8a5a2a"
+stroke-linecap="round"><path d="M${x - 40} 1000H${x + 70}V1190H${x - 30}Z"
+stroke="none"/><path d="M${x - 12} 1190L${x - 26} 1465M${x + 40} 1190L${
+  x + 56
+} 1465" stroke-width="32"/></g>`;
 
-const enSuLugar = (x, lado, dibujo) =>
-  `<g transform="translate(${x} ${HOMBROS.y}) scale(${lado} 1)">${dibujo}</g>`;
+const chancla = (x, y, giro, color) => `<g transform="translate(${x} ${y})
+rotate(${giro})"><path d="M-14 -28Q0 -42 14 -28Q17 0 12 26Q0 38 -12 26Q-17 0
+-14 -28Z" fill="${color}" stroke="${O}" stroke-width="3.500"/><path d="M-13
+4L0 -20L13 4" fill="none" stroke="#fffaf0" stroke-width="6"
+stroke-linecap="round" stroke-linejoin="round"/></g>`;
 
-// Hasta aquí se ve el pecho; lo demás lo tapan los brazos. Va en las
-// medidas de la marioneta, no en las de la escena.
-const BUSTO = `<clipPath id="bustoAcostado"><rect x="-200" y="-60"
-width="400" height="165"/></clipPath>`;
+const CONCHA = `<g transform="translate(742 1290) rotate(-14)"><path d="M0
+16L-20 -4Q-16 -22 0 -22T20 -4Z" fill="#ffb9a3" stroke="${O}"
+stroke-width="3"/><path d="M0 12V-16M-3 10L-11 -12M3 10L11 -12"
+stroke="#e4856c" stroke-width="3"/></g>`;
 
 const LETRAS_Z = [
-  [450, 1190, 1],
-  [492, 1140, 1.4],
-  [440, 1090, 1.8],
+  [452, 830, 1],
+  [492, 770, 1.4],
+  [440, 715, 1.8],
 ]
   .map(
     ([x, y, tamano], indice) => `<g transform="translate(${x} ${y})
@@ -112,17 +69,23 @@ stroke-linejoin="round" style="animation-delay:${indice * 0.45}s"/></g>`,
   )
   .join('');
 
-export const FONDO_CORONADO = `${cielo(
-  'cieloCoronado',
-  '#ff9a6b',
-  '#ffe0a8',
-  900,
-)}${sol(450, 800, 110)}${MAR}${ARENA}${BUSTO}${enSuLugar(HOMBROS.alex, 1, toalla('#fffaf0', '#2f8f8a'))}${enSuLugar(
-  HOMBROS.elena,
-  -1,
-  toalla('#ffd9e2', '#e4677f'),
-)}${enSuLugar(HOMBROS.alex, 1, cuerpoHaciaAtras(ALEX))}${enSuLugar(
-  HOMBROS.elena,
-  -1,
-  cuerpoHaciaAtras(ELENA),
-)}<g id="gente"></g><g id="alexAcostado"></g><g id="elenaAcostada"></g><g id="dormidos">${LETRAS_Z}</g>`;
+export const FONDO_CORONADO = `${MAR}${ARENA}${toalla(
+  CUELLOS.alex,
+  -2,
+  '#bfe3e0',
+  '#2f8f8a',
+)}${toalla(CUELLOS.elena, 2, '#ffd9e2', '#e4677f')}${chancla(
+  166,
+  1440,
+  -12,
+  '#2b3a5c',
+)}${chancla(170, 1530, 24, '#2b3a5c')}${chancla(
+  738,
+  1440,
+  10,
+  '#e4677f',
+)}${chancla(734, 1530, -20, '#e4677f')}${CONCHA}<g id="gente"></g>${sombra(
+  CUELLOS.alex,
+)}<g id="alexAcostado"></g><g id="elenaAcostada">${sombra(
+  CUELLOS.elena,
+)}</g><g id="dormidos">${LETRAS_Z}</g>`;

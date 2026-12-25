@@ -25,6 +25,14 @@ export const mano = (q, p, ang, c, lado, libre, apunta) => {
 };
 export const zapato = (p, dir, c, ang) =>
   `<g transform="translate(${p[0]} ${p[1]}) rotate(${-ang * 0.55}) scale(${dir} 1)">${forma('M-17 -10Q-20 20 -16 22H38Q44 6 22 0L13 -12Z', c)}<path d="M-17 21H40" stroke="#efe4d2" stroke-width="7" stroke-linecap="round"/><path d="M-17 25H40" stroke="${O}" stroke-width="2.5"/></g>`;
+/** Un pie sin zapato, visto de arriba: el empeine y los dedos. */
+const pieDescalzo = (p, dir, piel) =>
+  `<g transform="translate(${p[0]} ${p[1]}) scale(${dir} 1) rotate(-20)">${forma('M-13 -8C-14 10 -19 24 -16 36Q-2 46 17 33C18 20 13 6 13 -8Z', piel)}${L('M-8 32V38M1 32V39M9 29V35', O, 2.2)}</g>`;
+/** La parte de abajo de un traje de baño completo, sin costura arriba. */
+export const calzonDeBano = ({ cadera: c, torso: T }, color) => {
+  const orilla = `M${-c} ${T - 6}L${-c + 1} ${T + 20}Q${-c * 0.5} ${T + 24} ${-c * 0.16} ${T + 40}Q0 ${T + 44} ${c * 0.16} ${T + 40}Q${c * 0.5} ${T + 24} ${c - 1} ${T + 20}L${c} ${T - 6}`;
+  return `<path d="${orilla}Z" fill="${color}"/>${L(orilla, O, 3.5)}`;
+};
 export const pierna = (k, r, cad, a, b, dir) => {
   const rod = punto(cad, a, k.pierna[0]),
     tob = punto(rod, b, k.pierna[1]);
@@ -33,7 +41,9 @@ export const pierna = (k, r, cad, a, b, dir) => {
     s +=
       trazo([cad, rod, tob], k.gp * 0.56, k.piel) +
       volumen([cad, rod, tob], k.gp * 0.56);
-  s += zapato(tob, dir, r.zapato, b);
+  s += r.descalzo
+    ? pieDescalzo(tob, dir, k.piel)
+    : zapato(tob, dir, r.zapato, b);
   if (r.botas) {
     const c = punto(rod, b, k.pierna[1] * 0.3),
       f = punto(rod, b, k.pierna[1] - 6);

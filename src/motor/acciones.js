@@ -31,7 +31,8 @@ export const SUBIR_PIES_SENTADO = Math.round(
   LARGO_MUSLO * ENCOGE_MUSLO * ESCALA_DE_LA_GENTE,
 );
 
-const bocaAbajo = (t) => ({ ...quieto(t), bi: -46, ci: 86, bd: 46, cd: -86 });
+// Acostado boca arriba, visto desde arriba: las piernas flojas.
+const bocaArriba = (t) => ({ ...quieto(t), pi: -6, ri: -3, pd: 6, rd: 3 });
 
 export const ACCIONES = {
   Saludar: (t, s) => ({
@@ -286,32 +287,30 @@ export const ACCIONES = {
     bd: 12,
     cd: -40,
   }),
-  // Acostado de frente, apoyado en los codos. De los hombros para atrás lo
-  // dibuja la escena.
-  'Boca abajo': (t, s) => ({
-    ...bocaAbajo(t),
-    cab: s * 3 + Math.sin(t * 1.3) * 2,
+  // Una mano atrás de la cabeza; la otra, hacia quien tiene al lado.
+  'Boca arriba': (t, s) => ({
+    ...bocaArriba(t),
+    ...(s > 0
+      ? { bi: -125, ci: 111, bd: 26, cd: 20 }
+      : { bi: -26, ci: -20, bd: 125, cd: -111 }),
   }),
   // Le pasa el brazo derecho por la espalda a quien tiene al lado.
-  'Boca abajo abrazando': (t) => ({
-    ...bocaAbajo(t),
-    cab: 7 + Math.sin(t * 1.3),
+  'Boca arriba abrazando': (t) => ({
+    ...bocaArriba(t),
+    cab: 6 + Math.sin(t * 1.1),
+    bi: -125,
+    ci: 111,
     bd: 78,
-    cd: 96,
+    cd: 60,
   }),
-  'Boca abajo recargada': (t) => ({
-    ...bocaAbajo(t),
-    cab: -13 + Math.sin(t * 1.3),
-  }),
-  // La cabeza descansa sobre las manos; `baja` la acerca a la toalla.
-  'Dormir boca abajo': (t, s) => ({
-    ...quieto(t),
-    baja: 78 + Math.sin(t * 1.6) * 2,
-    cab: s * 9,
-    bi: -50,
-    ci: 86,
-    bd: 50,
-    cd: -86,
+  // Recargada en su hombro, con una mano en su pecho.
+  'Boca arriba recargada': (t) => ({
+    ...bocaArriba(t),
+    cab: -10 + Math.sin(t * 1.1),
+    bi: -52,
+    ci: -100,
+    bd: 14,
+    cd: 4,
   }),
   // Toca una puerta con los nudillos, del lado derecho.
   'Tocar la puerta': (t) => ({

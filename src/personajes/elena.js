@@ -154,7 +154,8 @@ export const elena = {
       manga: null,
       largo: 0,
       piernas: null,
-      zapato: '#fdb07b',
+      banador: '#f58a2c',
+      descalzo: 1,
     },
     'Vestido verde': {
       top: '#2f7a55',

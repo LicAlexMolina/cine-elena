@@ -44,24 +44,13 @@
 .puertaAbierta #hojaDeLaPuerta {
   transform: scaleX(0.14) skewY(-8deg);
 }
-/* En Coronado, los pies se mecen en el aire. Dormidos, bajan a la toalla. */
-.patadita {
-  transform-box: view-box;
-  transform-origin: 0 0;
-  transition: transform 1s ease-in-out;
-  animation: mecerPie 2.6s ease-in-out infinite alternate;
+/* En Coronado, Elena se acerca a Alex, y las zetas salen al dormirse. */
+#elenaAcostada {
+  transform-origin: 575px 1170px;
+  transition: transform 1.1s ease-in-out;
 }
-@keyframes mecerPie {
-  from {
-    transform: rotate(-9deg);
-  }
-  to {
-    transform: rotate(11deg);
-  }
-}
-.dormidos .patadita {
-  animation: none;
-  transform: rotate(-36deg) scaleY(0.62);
+.abrazados #elenaAcostada {
+  transform: translate(-76px, 26px) rotate(-3deg);
 }
 #dormidos {
   display: none;
