@@ -637,8 +637,8 @@ export const TEXTOS = {
   jul_c4t: 'Valle de Guadalupe',
   jul_c4s: 'Nuestra primera cena como novios',
   jul_valle:
-    'Ese mismo día nos fuimos al Valle de Guadalupe con Katia, Sebas y una ' +
-    'amiga.',
+    'Ese mismo día nos fuimos al Valle de Guadalupe con Katia, Sebas y ' +
+    'Fátima.',
   jul_brindis: 'Nuestra primera comida-cena como novios. Y un brindis.',
   jul_g_salud: '¡Salud!',
 

@@ -1,4 +1,4 @@
-// La amiga que fue al Valle: blanca y pelirroja.
+// Fátima, que fue al Valle: blanca y pelirroja.
 import { extra } from '../../personajes/relleno.js';
 import { PIEL_CLARA } from '../comun/gente.js';
 
