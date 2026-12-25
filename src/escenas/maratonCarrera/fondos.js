@@ -1,6 +1,6 @@
-// Película 3, escenas 7 a 11: la garita de madrugada, el cafecito del
-// cartel, la carrera, la meta y el pastito. Todos pisan en y = 1540,
-// menos el café, donde la mesa les tapa las piernas (y = 1590).
+// Película 3, escenas 8 a 11: el cafecito del cartel, la carrera, la meta
+// y el pastito. Todos pisan en y = 1540, menos el café, donde la mesa les
+// tapa las piernas (y = 1590).
 import { O } from '../../motor/dibujo.js';
 import {
   arbol,
@@ -10,32 +10,9 @@ import {
   piso,
   sol,
 } from '../comun/escenografia.js';
-import { kicksDeFrente } from '../comun/kicks.js';
 import { CARTEL, MEDALLA } from './objetos.js';
 
 const ARRIBA_MESA = 1235;
-
-const MADRUGADA = cielo('cieloMadrugada', '#2b2d5c', '#f2a08a', 1100);
-
-// Las casetas de la garita, con su techo largo y luces.
-const CASETAS = `<rect x="-1000" y="560" width="3000" height="80"
-fill="#c9cfdb" stroke="${O}" stroke-width="5"/>${[-600, -200, 200, 600, 1000]
-  .map(
-    (x) => `<rect x="${x}" y="640" width="160" height="300" fill="#f4ece0"
-stroke="${O}" stroke-width="4"/><circle cx="${x + 80}" cy="690" r="18"
-fill="#7de38a"/>`,
-  )
-  .join('')}`;
-
-export const FONDO_GARITA = `${MADRUGADA}${CASETAS}${piso(
-  940,
-  '#8d8a99',
-)}<g id="gente"></g>`;
-
-export const FONDO_GARITA_CARRO = kicksDeFrente(
-  `${MADRUGADA}${CASETAS}<rect x="-2000" y="940" width="5000" height="900"
-fill="#8d8a99"/>`,
-);
 
 // El café: la mesa tapa las piernas y el cartel está sobre la mesa.
 export const FONDO_CAFE = `<rect x="-2000" y="-1000" width="5000"

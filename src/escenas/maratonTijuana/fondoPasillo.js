@@ -37,11 +37,11 @@ cx="${x + 165}" cy="1000" r="250" fill="#ffe9a3" opacity=".25"/><g
 id="adentro"></g></g>`;
 
 const HOJA = `<g id="hojaDeLaPuerta"><rect x="${x}" y="${y}"
-width="${ancho}" height="${alto}" fill="#fbf4e6" stroke="${O}"
+width="${ancho}" height="${alto}" fill="#33211a" stroke="${O}"
 stroke-width="5"/><rect x="${x + 44}" y="${y + 50}" width="${ancho - 88}"
-height="290" rx="6" fill="none" stroke="#d8c7ad" stroke-width="9"/><rect
+height="290" rx="6" fill="none" stroke="#553a2d" stroke-width="9"/><rect
 x="${x + 44}" y="${y + 400}" width="${ancho - 88}" height="330" rx="6"
-fill="none" stroke="#d8c7ad" stroke-width="9"/><circle cx="${x + 26}"
+fill="none" stroke="#553a2d" stroke-width="9"/><circle cx="${x + 26}"
 cy="${y + 370}" r="15" fill="#e8b84a" stroke="${O}" stroke-width="4"/></g>`;
 
 const MARCO = `<path d="M${x - 16} ${abajo}V${y - 16}H${derecha + 16}V${abajo}"
@@ -50,8 +50,8 @@ V${y - 16}H${derecha + 16}V${abajo}" fill="none" stroke="#fffaf0"
 stroke-width="32"/>`;
 
 export const FONDO_PASILLO = `<rect x="-2000" y="-1000" width="5000"
-height="2600" fill="#dfe7ea"/><path d="M-2000 1420H3000V1520H-2000Z"
-fill="#fffaf0" stroke="${O}" stroke-width="4"/>${LAMPARA}${CUADRO}${piso(
+height="2600" fill="#fdfcfa"/><path d="M-2000 1420H3000V1520H-2000Z"
+fill="#efece8" stroke="${O}" stroke-width="4"/>${LAMPARA}${CUADRO}${piso(
   1520,
   '#b58a62',
 )}${CUARTO}${MARCO}${HOJA}<g id="gente"></g>`;

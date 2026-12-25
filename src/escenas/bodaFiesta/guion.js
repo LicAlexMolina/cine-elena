@@ -1,5 +1,5 @@
 // Película 2, escena 5: Alex llega por el caminito, Elena lo recibe y
-// entran a la carpa: la cuba, la mano, Emiliano con sus shots y el baile.
+// entran a la carpa: la cuba, los nervios, Emiliano con sus shots y el baile.
 import '../pasarela/invitados.js';
 import { colocarEnLaMano } from '../comun/enLaMano.js';
 import { corazones } from '../comun/efectos.js';
@@ -96,14 +96,14 @@ const guardarLaCuba = (foro) => {
     .setAttribute('transform', 'translate(-900 0)');
 };
 
-const meAgarrasLaMano = (foro) => {
+const estamosNerviosos = (foro) => {
   const { alex, elena } = foro.personajes;
   corazones(foro);
   guardarLaCuba(foro);
   Object.assign(elena, {
-    accion: 'De la mano',
+    accion: 'Quietos',
     lado: 1,
-    gesto: { mira: 0.8, boca: 0.4, ceja: 0.6 },
+    gesto: { mira: 0.8, boca: 0.3, ceja: 0.9 },
   });
   Object.assign(alex, {
     accion: 'Quietos',
@@ -170,7 +170,7 @@ export const bodaFiesta = {
     { texto: 'boda_recibes', hacer: meRecibes },
     { texto: 'boda_carpa', hacer: prepararCarpa },
     { texto: 'boda_cuba', hacer: otraVezUnaCuba },
-    { texto: 'boda_mano', hacer: meAgarrasLaMano },
+    { texto: 'boda_nervios', hacer: estamosNerviosos },
     {
       texto: 'boda_emiliano',
       hacer: (foro) =>

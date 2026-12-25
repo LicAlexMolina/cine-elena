@@ -182,10 +182,9 @@ export const TEXTOS = {
   grad_g_amiga: 'Amiga de Katia',
   grad_mirate: 'Y él: "Míralo al vato".',
   grad_g_mirate: '¡Míralo al vato!',
-  grad_instagram:
-    'Y de ahí seguimos platicando por Instagram, mensaje y mensaje, hasta ' +
-    'el día de la boda.',
-  grad_chat_nombre: 'Elena',
+  grad_fiesta:
+    'Después de la graduación fue la fiesta. Ahí platicamos un poco y ' +
+    'quedamos en salir al otro día.',
   grad_c2t: 'Continuará',
   grad_c2s: 'Siguiente película: Boda',
 
@@ -193,15 +192,15 @@ export const TEXTOS = {
   boda_c1t: 'Boda',
   boda_c1s: 'Al día siguiente de la graduación...',
   boda_chat:
-    'Al día siguiente te escribí por Instagram. En la fiesta habíamos ' +
-    'quedado en hacer algo.',
+    'Te escribí por Instagram, mi primer mensaje, para avisarte que ese ' +
+    'día no íbamos a poder salir.',
   boda_m1: 'Oye, creo que hoy mejor descansamos 😅', // mensajes del chat
   boda_m2: '¿Qué te parece otro día? O mañana',
   boda_m3: 'Sí, no te preocupes',
   boda_m4: 'Mañana tengo una boda 💃',
   boda_viernes:
-    'Era viernes. Me dijiste que no me preocupara, y que al otro día tenías ' +
-    'una boda.',
+    'La verdad, fue más excusa para empezar una conversación contigo. Y me ' +
+    'contaste que al otro día tenías una boda.',
   boda_valquirico:
     "El sábado me fui a comer a Val'Quirico con mi mamá, Katia y una " +
     'prima. Y yo, pegado al celular.',
@@ -286,9 +285,8 @@ export const TEXTOS = {
     'barra y me pediste una cuba.',
   boda_cuba: 'Otra vez una cuba, como la primera vez.',
   boda_g_cuba: 'Una cuba, porfa',
-  boda_mano:
-    'Yo intentaba hacerte plática, pero estábamos muy nerviosos. Y me ' +
-    'agarraste de la mano.',
+  boda_nervios:
+    'Yo intentaba hacerte plática, pero los dos estábamos muy nerviosos.',
   boda_emiliano:
     'Me presentaste a tus amigos, y a tu primo Emiliano. Muy buena onda: ' +
     '"¿Qué onda? ¿Ya vienes tomado?".',
@@ -306,7 +304,7 @@ export const TEXTOS = {
 
   // Película 2, escena 6: la banquita
   boda_banquita:
-    'Afuera había un patio de pasto y una banquita de madera. Ahí empezó ' +
+    'Afuera había un patio de pasto y una banquita. Ahí empezó ' +
     'nuestra primera plática de verdad.',
   boda_twinkie:
     'Me contaste de Twinkie, tu gato preferido de toda la vida. Te lo ' +
@@ -465,14 +463,17 @@ export const TEXTOS = {
   mar_c4t: 'Domingo',
   mar_c4s: 'El día del medio maratón',
   mar_garita:
-    'Domingo, de madrugada, a la fila para cruzar a San Diego. Tú cruzaste ' +
-    'caminando.',
-  mar_sentri:
-    'Yo crucé en el carro por la Sentri, todo estresado porque no ' +
-    'encontraba el lugar. Tú, muy tranquila.',
-  mar_g_estres: '¿Dónde es?',
+    'Domingo, de madrugada. Llegamos a la fila para cruzar a San Diego.',
+  mar_caminando: 'Tú te bajaste y cruzaste caminando.',
+  mar_sentri: 'Y yo crucé en el carro, por la Sentri.',
+  mar_sentri_letrero: 'SENTRI',
+  mar_recojo: 'Del otro lado te vi y te recogí.',
+  mar_lugar:
+    'Y ahí iba yo, todo estresado porque no encontraba estacionamiento. ' +
+    'Tú, muy tranquilita.',
+  mar_g_estres: '¿Dónde hay lugar?',
   mar_g_tranquila: 'Tranquilo',
-  mar_dejo: 'Te recogí del otro lado, llegamos y ahí te quedaste sola.',
+  mar_dejo: 'Por fin llegamos. Yo me fui a la salida y tú te quedaste sola.',
 
   // Película 3, escena 8: el cartel
   mar_cafe:

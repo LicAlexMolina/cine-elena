@@ -13,7 +13,6 @@ const SONIDOS = {
   mar_lista: 'tocarPuerta',
 
   // Los mensajes
-  grad_instagram: 'mensaje',
   boda_chat: 'mensaje',
   boda_viernes: 'mensaje',
   boda_presumeme: 'mensaje',
@@ -29,7 +28,7 @@ const SONIDOS = {
   // Los besos y los corazoncitos
   esc_ligando: 'brillo',
   grad_guapo: 'brillo',
-  boda_mano: 'brillo',
+  boda_platicar: 'brillo',
   boda_pierna: 'brillo',
   boda_piquito: 'brillo',
   boda_primer: 'brillo',

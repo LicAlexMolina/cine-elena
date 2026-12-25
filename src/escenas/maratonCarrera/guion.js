@@ -8,16 +8,14 @@ import '../pasarela/invitados.js';
 import {
   FONDO_CAFE,
   FONDO_CARRERA,
-  FONDO_GARITA,
-  FONDO_GARITA_CARRO,
   FONDO_META,
   FONDO_PASTO,
 } from './fondos.js';
+import { MOMENTOS_DE_LA_GARITA } from './garita.js';
 import './gente.js';
 
 const PISO = 1540;
 const PISO_MESA = 1590;
-const PISO_CARRO = 1440;
 
 // Corrió con lentes de contacto. Antes y después trae sus lentes.
 const ROPA_CORRIENDO = 'Corredor de contacto';
@@ -33,38 +31,6 @@ const CORREDORES = [
 const escribirCartel = (foro, prefijo) => {
   escribir(foro, `${prefijo}1`, texto('mar_cartel1'));
   escribir(foro, `${prefijo}2`, texto('mar_cartel2'));
-};
-
-const prepararGarita = (foro) => {
-  foro.montar(FONDO_GARITA);
-  for (const [clave, x] of [
-    ['invitada1', 200],
-    ['invitado2', 900],
-  ]) {
-    foro.poner(clave, x, PISO - 40, { accion: 'Caminar', z: 0.72 });
-  }
-  foro.poner('elena', 0, PISO, { ropa: ROPA_CARRERA.elena, z: 0.8 });
-  foro.caminar(foro.personajes.elena, 520, PISO, { velocidad: 140 });
-  foro.camara(450, 1600, 1500, true);
-  foro.ordenar();
-};
-
-const yoEnElCarro = (foro) => {
-  foro.montar(FONDO_GARITA_CARRO);
-  foro.ambiente('rodando');
-  foro.poner('alex', 630, PISO_CARRO, {
-    ropa: ROPA_CARRERA.alex,
-    accion: 'Quietos', // sus manos están en el volante de kicks.js
-    gesto: { mira: 0, boca: 0.5, ceja: 1.1 },
-  });
-  foro.poner('elena', 270, PISO_CARRO, {
-    ropa: ROPA_CARRERA.elena,
-    accion: 'Quietos',
-    gesto: { mira: 0.8, boca: 0.6 },
-  });
-  foro.globos(['alex', 'mar_g_estres'], ['elena', 'mar_g_tranquila']);
-  foro.camara(450, 1600, 1800, true);
-  foro.ordenar();
 };
 
 const teQuedasSola = (foro) => {
@@ -201,9 +167,7 @@ const tePrestoLaMedalla = (foro) => {
 
 export const maratonCarrera = {
   momentos: [
-    { carta: ['mar_c4t', 'mar_c4s'], hacer: prepararGarita },
-    { texto: 'mar_garita', hacer: (foro) => foro.camara(450, 1600, 1400) },
-    { texto: 'mar_sentri', hacer: yoEnElCarro },
+    ...MOMENTOS_DE_LA_GARITA,
     { texto: 'mar_dejo', hacer: teQuedasSola },
     { texto: 'mar_cafe', hacer: prepararCafe },
     { texto: 'mar_cacahuates', hacer: verElCartel },

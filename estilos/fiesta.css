@@ -33,18 +33,3 @@
 .reflector {
   animation: destellar 3s ease-in-out infinite alternate;
 }
-#chat {
-  opacity: 0;
-  transition: opacity 0.6s;
-}
-.chat #chat {
-  opacity: 1;
-}
-.escribiendo {
-  animation: escribir 0.9s ease-in-out infinite alternate;
-}
-@keyframes escribir {
-  to {
-    transform: translateY(-8px);
-  }
-}
